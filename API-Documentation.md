@@ -1,0 +1,1080 @@
+# Summary
+
+ Members                        | Descriptions                                
+--------------------------------|---------------------------------------------
+`namespace `[`DiscordBot`](#namespace_discord_bot) | 
+`struct `[`DiscordBot::CFactory::gen`](#struct_discord_bot_1_1_c_factory_1_1gen) | 
+`struct `[`DiscordBot::CFactory::gen< 0, S... >`](#struct_discord_bot_1_1_c_factory_1_1gen_3_010_00_01_s_8_8_8_01_4) | 
+`struct `[`DiscordBot::CFactory::seq`](#struct_discord_bot_1_1_c_factory_1_1seq) | 
+
+# namespace `DiscordBot` 
+
+## Summary
+
+ Members                        | Descriptions                                
+--------------------------------|---------------------------------------------
+`enum `[`Intent`](#_i_discord_client_8hpp_1a8ca3f125bd51825b5417e97b03d9fe0b)            | 
+`enum `[`ChannelTypes`](#_channel_8hpp_1a5612e2bc368a68a1148fca8ca3626dab)            | 
+`enum `[`UserFlags`](#_user_8hpp_1a8733362fa0116c52af53b3bed9d27cb7)            | 
+`enum `[`PremiumTypes`](#_user_8hpp_1a87f15d92880eed83d467a131ee2e09c6)            | 
+`public inline Intent `[`operator\|`](#_i_discord_client_8hpp_1a694e838599e3ec1962b81f6823459540)`(Intent lhs,Intent rhs)`            | 
+`class `[`DiscordBot::CChannel`](#class_discord_bot_1_1_c_channel) | 
+`class `[`DiscordBot::CCommandContext`](#class_discord_bot_1_1_c_command_context) | Contains all informations about a command which was sended.
+`class `[`DiscordBot::CEmbed`](#class_discord_bot_1_1_c_embed) | 
+`class `[`DiscordBot::CFactory`](#class_discord_bot_1_1_c_factory) | 
+`class `[`DiscordBot::CGuild`](#class_discord_bot_1_1_c_guild) | 
+`class `[`DiscordBot::CGuildMember`](#class_discord_bot_1_1_c_guild_member) | 
+`class `[`DiscordBot::CMessage`](#class_discord_bot_1_1_c_message) | 
+`class `[`DiscordBot::CPermissionOverwrites`](#class_discord_bot_1_1_c_permission_overwrites) | 
+`class `[`DiscordBot::CSongInfo`](#class_discord_bot_1_1_c_song_info) | 
+`class `[`DiscordBot::CUser`](#class_discord_bot_1_1_c_user) | 
+`class `[`DiscordBot::CVoiceState`](#class_discord_bot_1_1_c_voice_state) | 
+`class `[`DiscordBot::IAudioSource`](#class_discord_bot_1_1_i_audio_source) | Interface for voice connections.
+`class `[`DiscordBot::ICommand`](#class_discord_bot_1_1_i_command) | Interface to handle commands.
+`class `[`DiscordBot::IController`](#class_discord_bot_1_1_i_controller) | Controller interface which receives events from the client.
+`class `[`DiscordBot::IDiscordClient`](#class_discord_bot_1_1_i_discord_client) | 
+`class `[`DiscordBot::IFactory`](#class_discord_bot_1_1_i_factory) | 
+`class `[`DiscordBot::IMusicQueue`](#class_discord_bot_1_1_i_music_queue) | Thread safe music queue interface.
+`struct `[`DiscordBot::SCommandDescription`](#struct_discord_bot_1_1_s_command_description) | Describes the command.
+
+## Members
+
+#### `enum `[`Intent`](#_i_discord_client_8hpp_1a8ca3f125bd51825b5417e97b03d9fe0b) 
+
+ Values                         | Descriptions                                
+--------------------------------|---------------------------------------------
+GUILDS            | 
+GUILD_MEMBERS            | 
+GUILD_BANS            | 
+GUILD_EMOJIS            | 
+GUILD_INTEGRATIONS            | 
+GUILD_WEBHOOKS            | 
+GUILD_INVITES            | 
+GUILD_VOICE_STATES            | 
+GUILD_PRESENCES            | 
+GUILD_MESSAGES            | 
+GUILD_MESSAGE_REACTIONS            | 
+GUILD_MESSAGE_TYPING            | 
+DIRECT_MESSAGES            | 
+DIRECT_MESSAGE_REACTIONS            | 
+DIRECT_MESSAGE_TYPING            | 
+DEFAULTS            | 
+
+#### `enum `[`ChannelTypes`](#_channel_8hpp_1a5612e2bc368a68a1148fca8ca3626dab) 
+
+ Values                         | Descriptions                                
+--------------------------------|---------------------------------------------
+GUILD_TEXT            | 
+DM            | 
+GUILD_VOICE            | 
+GROUP_DM            | 
+GUILD_CATEGORY            | 
+GUILD_NEWS            | 
+GUILD_STORE            | 
+
+#### `enum `[`UserFlags`](#_user_8hpp_1a8733362fa0116c52af53b3bed9d27cb7) 
+
+ Values                         | Descriptions                                
+--------------------------------|---------------------------------------------
+NONE            | 
+DISCORD_EMPLOYEE            | 
+DISCORD_PARTNER            | 
+HYPESQUAD_EVENTS            | 
+BUG_HUNTER_LEVEL_1            | 
+HOUSE_BRAVERY            | 
+HOUSE_BRILLIANCE            | 
+HOUSE_BALANCE            | 
+EARLY_SUPPORTER            | 
+TEAM_USER            | 
+SYSTEM            | 
+BUG_HUNTER_LEVEL_2            | 
+VERIFIED_BOT            | 
+VERIFIED_BOT_DEVELOPER            | 
+
+#### `enum `[`PremiumTypes`](#_user_8hpp_1a87f15d92880eed83d467a131ee2e09c6) 
+
+ Values                         | Descriptions                                
+--------------------------------|---------------------------------------------
+NONE            | 
+NITRO_CLASSIC            | 
+NITRO            | 
+
+#### `public inline Intent `[`operator|`](#_i_discord_client_8hpp_1a694e838599e3ec1962b81f6823459540)`(Intent lhs,Intent rhs)` 
+
+# class `DiscordBot::CChannel` 
+
+## Summary
+
+ Members                        | Descriptions                                
+--------------------------------|---------------------------------------------
+`public std::string `[`ID`](#class_discord_bot_1_1_c_channel_1a8f06239dc88a49031bb2fec68628f8f9) | 
+`public ChannelTypes `[`Type`](#class_discord_bot_1_1_c_channel_1a5d6593ba0f55f1ebb8d0a17183e7c805) | 
+`public std::string `[`GuildID`](#class_discord_bot_1_1_c_channel_1a8a6f5703db9365541928e9d1c40a2cb8) | 
+`public int `[`Position`](#class_discord_bot_1_1_c_channel_1a12c669e233f98b17e74f8613eb0bbdbc) | 
+`public std::vector< PermissionOverwrites > `[`Overwrites`](#class_discord_bot_1_1_c_channel_1a125f0680730e6ac30d957a733a49ad14) | 
+`public std::string `[`Name`](#class_discord_bot_1_1_c_channel_1ac15556e9329fe5087d151c39e7e68d70) | 
+`public std::string `[`Topic`](#class_discord_bot_1_1_c_channel_1ac43ce35df3d7902a923d143ad898081a) | 
+`public bool `[`NSFW`](#class_discord_bot_1_1_c_channel_1a5a0b5dd6ae174b2e08935fc365e6dca8) | 
+`public std::string `[`LastMessageID`](#class_discord_bot_1_1_c_channel_1ac19c0ebc328fa066634b3d20c1442a6b) | 
+`public int `[`Bitrate`](#class_discord_bot_1_1_c_channel_1ab8ba9a9e6f0925ed2ae01bf770d21cf2) | 
+`public int `[`UserLimit`](#class_discord_bot_1_1_c_channel_1a6786fbb58164984b10d9033948ec3baf) | 
+`public int `[`RateLimit`](#class_discord_bot_1_1_c_channel_1a6befb365c9e6ec8f092d0a2de65c7dbd) | 
+`public std::vector< User > `[`Recipients`](#class_discord_bot_1_1_c_channel_1ae4285691f4cc4a6a0a49045eb3795d53) | 
+`public std::string `[`Icon`](#class_discord_bot_1_1_c_channel_1aaea4e6bec139d625aa12c79a2a2b9282) | 
+`public std::string `[`OwnerID`](#class_discord_bot_1_1_c_channel_1a382bbda6c8e4d93182ebcebd09b582f9) | 
+`public std::string `[`AppID`](#class_discord_bot_1_1_c_channel_1ae5a262a3cd1973e0e30914530a9a1db0) | 
+`public std::string `[`ParentID`](#class_discord_bot_1_1_c_channel_1a7c708b1622a4a6bfc8bac48f48d09153) | 
+`public std::string `[`LastPinTimestamp`](#class_discord_bot_1_1_c_channel_1a9718f69ea14e9485434e799ab3f347b6) | 
+`public inline  `[`CChannel`](#class_discord_bot_1_1_c_channel_1a38a94f999a129090069c7c00a250acae)`()` | 
+`public inline  `[`~CChannel`](#class_discord_bot_1_1_c_channel_1a5c6ff1f1ecea7fcc509638a4a271e9ef)`()` | 
+
+## Members
+
+#### `public std::string `[`ID`](#class_discord_bot_1_1_c_channel_1a8f06239dc88a49031bb2fec68628f8f9) 
+
+#### `public ChannelTypes `[`Type`](#class_discord_bot_1_1_c_channel_1a5d6593ba0f55f1ebb8d0a17183e7c805) 
+
+#### `public std::string `[`GuildID`](#class_discord_bot_1_1_c_channel_1a8a6f5703db9365541928e9d1c40a2cb8) 
+
+#### `public int `[`Position`](#class_discord_bot_1_1_c_channel_1a12c669e233f98b17e74f8613eb0bbdbc) 
+
+#### `public std::vector< PermissionOverwrites > `[`Overwrites`](#class_discord_bot_1_1_c_channel_1a125f0680730e6ac30d957a733a49ad14) 
+
+#### `public std::string `[`Name`](#class_discord_bot_1_1_c_channel_1ac15556e9329fe5087d151c39e7e68d70) 
+
+#### `public std::string `[`Topic`](#class_discord_bot_1_1_c_channel_1ac43ce35df3d7902a923d143ad898081a) 
+
+#### `public bool `[`NSFW`](#class_discord_bot_1_1_c_channel_1a5a0b5dd6ae174b2e08935fc365e6dca8) 
+
+#### `public std::string `[`LastMessageID`](#class_discord_bot_1_1_c_channel_1ac19c0ebc328fa066634b3d20c1442a6b) 
+
+#### `public int `[`Bitrate`](#class_discord_bot_1_1_c_channel_1ab8ba9a9e6f0925ed2ae01bf770d21cf2) 
+
+#### `public int `[`UserLimit`](#class_discord_bot_1_1_c_channel_1a6786fbb58164984b10d9033948ec3baf) 
+
+#### `public int `[`RateLimit`](#class_discord_bot_1_1_c_channel_1a6befb365c9e6ec8f092d0a2de65c7dbd) 
+
+#### `public std::vector< User > `[`Recipients`](#class_discord_bot_1_1_c_channel_1ae4285691f4cc4a6a0a49045eb3795d53) 
+
+#### `public std::string `[`Icon`](#class_discord_bot_1_1_c_channel_1aaea4e6bec139d625aa12c79a2a2b9282) 
+
+#### `public std::string `[`OwnerID`](#class_discord_bot_1_1_c_channel_1a382bbda6c8e4d93182ebcebd09b582f9) 
+
+#### `public std::string `[`AppID`](#class_discord_bot_1_1_c_channel_1ae5a262a3cd1973e0e30914530a9a1db0) 
+
+#### `public std::string `[`ParentID`](#class_discord_bot_1_1_c_channel_1a7c708b1622a4a6bfc8bac48f48d09153) 
+
+#### `public std::string `[`LastPinTimestamp`](#class_discord_bot_1_1_c_channel_1a9718f69ea14e9485434e799ab3f347b6) 
+
+#### `public inline  `[`CChannel`](#class_discord_bot_1_1_c_channel_1a38a94f999a129090069c7c00a250acae)`()` 
+
+#### `public inline  `[`~CChannel`](#class_discord_bot_1_1_c_channel_1a5c6ff1f1ecea7fcc509638a4a271e9ef)`()` 
+
+# class `DiscordBot::CCommandContext` 
+
+Contains all informations about a command which was sended.
+
+## Summary
+
+ Members                        | Descriptions                                
+--------------------------------|---------------------------------------------
+`public Message `[`Msg`](#class_discord_bot_1_1_c_command_context_1a2e554e28998db03bd0e3736494b2e181) | Message wich contains the command.
+`public std::string `[`Command`](#class_discord_bot_1_1_c_command_context_1ab0075b1898cc6d3328e15e4fe799eced) | Command without prefix.
+`public std::vector< std::string > `[`Params`](#class_discord_bot_1_1_c_command_context_1ac6de7d3726de2bd14de9e291a0364c2c) | Command parameters.
+`public  `[`CCommandContext`](#class_discord_bot_1_1_c_command_context_1a7523aa165ed849976fc5f06822f3135c)`() = default` | 
+`public  `[`~CCommandContext`](#class_discord_bot_1_1_c_command_context_1a1a57c609810b0b93b5016d80242837d2)`() = default` | 
+
+## Members
+
+#### `public Message `[`Msg`](#class_discord_bot_1_1_c_command_context_1a2e554e28998db03bd0e3736494b2e181) 
+
+Message wich contains the command.
+
+#### `public std::string `[`Command`](#class_discord_bot_1_1_c_command_context_1ab0075b1898cc6d3328e15e4fe799eced) 
+
+Command without prefix.
+
+#### `public std::vector< std::string > `[`Params`](#class_discord_bot_1_1_c_command_context_1ac6de7d3726de2bd14de9e291a0364c2c) 
+
+Command parameters.
+
+#### `public  `[`CCommandContext`](#class_discord_bot_1_1_c_command_context_1a7523aa165ed849976fc5f06822f3135c)`() = default` 
+
+#### `public  `[`~CCommandContext`](#class_discord_bot_1_1_c_command_context_1a1a57c609810b0b93b5016d80242837d2)`() = default` 
+
+# class `DiscordBot::CEmbed` 
+
+## Summary
+
+ Members                        | Descriptions                                
+--------------------------------|---------------------------------------------
+`public std::string `[`Title`](#class_discord_bot_1_1_c_embed_1a99d8853e5501c1119a8e6b32e2112cba) | 
+`public std::string `[`Description`](#class_discord_bot_1_1_c_embed_1ad2a1a0c61221e9080d30bb9d3370ee36) | 
+`public std::string `[`Type`](#class_discord_bot_1_1_c_embed_1ae0140abd4df631ee9b59dc55eb25828f) | 
+`public std::string `[`URL`](#class_discord_bot_1_1_c_embed_1a3fd3feeedd45ed127dc09c67c308109a) | 
+`public inline  `[`CEmbed`](#class_discord_bot_1_1_c_embed_1a4af52da6f597d87bbe45e6c94be35780)`()` | 
+`public inline  `[`~CEmbed`](#class_discord_bot_1_1_c_embed_1a05c66d06b72a282f910fe2298e7663de)`()` | 
+
+## Members
+
+#### `public std::string `[`Title`](#class_discord_bot_1_1_c_embed_1a99d8853e5501c1119a8e6b32e2112cba) 
+
+#### `public std::string `[`Description`](#class_discord_bot_1_1_c_embed_1ad2a1a0c61221e9080d30bb9d3370ee36) 
+
+#### `public std::string `[`Type`](#class_discord_bot_1_1_c_embed_1ae0140abd4df631ee9b59dc55eb25828f) 
+
+#### `public std::string `[`URL`](#class_discord_bot_1_1_c_embed_1a3fd3feeedd45ed127dc09c67c308109a) 
+
+#### `public inline  `[`CEmbed`](#class_discord_bot_1_1_c_embed_1a4af52da6f597d87bbe45e6c94be35780)`()` 
+
+#### `public inline  `[`~CEmbed`](#class_discord_bot_1_1_c_embed_1a05c66d06b72a282f910fe2298e7663de)`()` 
+
+# class `DiscordBot::CFactory` 
+
+```
+class DiscordBot::CFactory
+  : public DiscordBot::IFactory< Base >
+```  
+
+## Summary
+
+ Members                        | Descriptions                                
+--------------------------------|---------------------------------------------
+`public inline  `[`CFactory`](#class_discord_bot_1_1_c_factory_1a92cf93d136200cab8ad5caae52a64442)`(Tuple Params)` | 
+`public inline virtual std::shared_ptr< Base > `[`Create`](#class_discord_bot_1_1_c_factory_1afd30441f469e9e6b43288d09e8fab0c5)`()` | 
+`public inline  `[`~CFactory`](#class_discord_bot_1_1_c_factory_1a4f3706d61f0cf3d991c4f491a0a7899b)`()` | 
+
+## Members
+
+#### `public inline  `[`CFactory`](#class_discord_bot_1_1_c_factory_1a92cf93d136200cab8ad5caae52a64442)`(Tuple Params)` 
+
+#### `public inline virtual std::shared_ptr< Base > `[`Create`](#class_discord_bot_1_1_c_factory_1afd30441f469e9e6b43288d09e8fab0c5)`()` 
+
+#### `public inline  `[`~CFactory`](#class_discord_bot_1_1_c_factory_1a4f3706d61f0cf3d991c4f491a0a7899b)`()` 
+
+# class `DiscordBot::CGuild` 
+
+## Summary
+
+ Members                        | Descriptions                                
+--------------------------------|---------------------------------------------
+`public std::string `[`ID`](#class_discord_bot_1_1_c_guild_1a48dce2b12545197d943576f73a61ceca) | 
+`public std::string `[`Name`](#class_discord_bot_1_1_c_guild_1aa31c630664db9fc07facbbb5b8447771) | 
+`public std::map< std::string, GuildMember > `[`Members`](#class_discord_bot_1_1_c_guild_1a875e01cef1b5af3d7ab9df6b7ea276e8) | 
+`public std::map< std::string, Channel > `[`Channels`](#class_discord_bot_1_1_c_guild_1a8952d8f2474f1ebf69b2a0f71eca149d) | 
+`public inline  `[`CGuild`](#class_discord_bot_1_1_c_guild_1a8c4703425a4559ee11645ae33eaee3ce)`()` | 
+`public inline  `[`~CGuild`](#class_discord_bot_1_1_c_guild_1a4e89f0422a8215ecd752abe2b4901abe)`()` | 
+
+## Members
+
+#### `public std::string `[`ID`](#class_discord_bot_1_1_c_guild_1a48dce2b12545197d943576f73a61ceca) 
+
+#### `public std::string `[`Name`](#class_discord_bot_1_1_c_guild_1aa31c630664db9fc07facbbb5b8447771) 
+
+#### `public std::map< std::string, GuildMember > `[`Members`](#class_discord_bot_1_1_c_guild_1a875e01cef1b5af3d7ab9df6b7ea276e8) 
+
+#### `public std::map< std::string, Channel > `[`Channels`](#class_discord_bot_1_1_c_guild_1a8952d8f2474f1ebf69b2a0f71eca149d) 
+
+#### `public inline  `[`CGuild`](#class_discord_bot_1_1_c_guild_1a8c4703425a4559ee11645ae33eaee3ce)`()` 
+
+#### `public inline  `[`~CGuild`](#class_discord_bot_1_1_c_guild_1a4e89f0422a8215ecd752abe2b4901abe)`()` 
+
+# class `DiscordBot::CGuildMember` 
+
+## Summary
+
+ Members                        | Descriptions                                
+--------------------------------|---------------------------------------------
+`public User `[`UserRef`](#class_discord_bot_1_1_c_guild_member_1a57b426c7d9221fa30639bfd545c30cba) | 
+`public std::string `[`Nick`](#class_discord_bot_1_1_c_guild_member_1a80c3a1a54ed9ab0393922c184aa6909f) | 
+`public std::vector< std::string > `[`Roles`](#class_discord_bot_1_1_c_guild_member_1a37e4cdfec2cc6c6fd7f793d2556c865e) | 
+`public std::string `[`JoinedAt`](#class_discord_bot_1_1_c_guild_member_1a9214e8c39fa68b081acfc367e31ed737) | 
+`public std::string `[`PremiumSince`](#class_discord_bot_1_1_c_guild_member_1aa73e0f2b377b65bd1d8c553e0d1b75ee) | 
+`public bool `[`Deaf`](#class_discord_bot_1_1_c_guild_member_1afc621f1e48a18317adf0f5c94aa2a379) | 
+`public bool `[`Mute`](#class_discord_bot_1_1_c_guild_member_1a88f397ae428b5fc4a2a4681df5f80c78) | 
+`public VoiceState `[`State`](#class_discord_bot_1_1_c_guild_member_1a88cb6c1b62aeaea8ca67dfa486588c1e) | 
+`public inline  `[`CGuildMember`](#class_discord_bot_1_1_c_guild_member_1a31238936fedb23208a7275116eddb9ff)`()` | 
+`public inline  `[`~CGuildMember`](#class_discord_bot_1_1_c_guild_member_1a23f403be50a7aa70c5240e81d3602334)`()` | 
+
+## Members
+
+#### `public User `[`UserRef`](#class_discord_bot_1_1_c_guild_member_1a57b426c7d9221fa30639bfd545c30cba) 
+
+#### `public std::string `[`Nick`](#class_discord_bot_1_1_c_guild_member_1a80c3a1a54ed9ab0393922c184aa6909f) 
+
+#### `public std::vector< std::string > `[`Roles`](#class_discord_bot_1_1_c_guild_member_1a37e4cdfec2cc6c6fd7f793d2556c865e) 
+
+#### `public std::string `[`JoinedAt`](#class_discord_bot_1_1_c_guild_member_1a9214e8c39fa68b081acfc367e31ed737) 
+
+#### `public std::string `[`PremiumSince`](#class_discord_bot_1_1_c_guild_member_1aa73e0f2b377b65bd1d8c553e0d1b75ee) 
+
+#### `public bool `[`Deaf`](#class_discord_bot_1_1_c_guild_member_1afc621f1e48a18317adf0f5c94aa2a379) 
+
+#### `public bool `[`Mute`](#class_discord_bot_1_1_c_guild_member_1a88f397ae428b5fc4a2a4681df5f80c78) 
+
+#### `public VoiceState `[`State`](#class_discord_bot_1_1_c_guild_member_1a88cb6c1b62aeaea8ca67dfa486588c1e) 
+
+#### `public inline  `[`CGuildMember`](#class_discord_bot_1_1_c_guild_member_1a31238936fedb23208a7275116eddb9ff)`()` 
+
+#### `public inline  `[`~CGuildMember`](#class_discord_bot_1_1_c_guild_member_1a23f403be50a7aa70c5240e81d3602334)`()` 
+
+# class `DiscordBot::CMessage` 
+
+## Summary
+
+ Members                        | Descriptions                                
+--------------------------------|---------------------------------------------
+`public std::string `[`ID`](#class_discord_bot_1_1_c_message_1a7a53bb31a9e5b4fd909180029da04635) | 
+`public Channel `[`ChannelRef`](#class_discord_bot_1_1_c_message_1a8e26146cfc81b9d94346fa57aded3da3) | Could contain a dummy channel if this is a dm. Only the id field is filled.
+`public Guild `[`GuildRef`](#class_discord_bot_1_1_c_message_1a9e56f2ac122f8e85bfdfa3ec0cb41cdf) | 
+`public User `[`Author`](#class_discord_bot_1_1_c_message_1a478712162f52c1fd8eaceb34d37a7df4) | 
+`public GuildMember `[`Member`](#class_discord_bot_1_1_c_message_1ae307f3d66e300f416fe900babcac02fe) | 
+`public std::string `[`Content`](#class_discord_bot_1_1_c_message_1a9d8b5b19b2f2681bf667c12dded99408) | 
+`public std::string `[`Timestamp`](#class_discord_bot_1_1_c_message_1aaef6e26d58cd5a2f6b022871c593c9c7) | 
+`public std::string `[`EditedTimestamp`](#class_discord_bot_1_1_c_message_1a4a9a0e4a4225f8be7beecaab3fdb4da9) | 
+`public bool `[`Mention`](#class_discord_bot_1_1_c_message_1aba8b8ad64a7290aad1cddec122ef0c8c) | 
+`public std::vector< GuildMember > `[`Mentions`](#class_discord_bot_1_1_c_message_1ad48c8b4044df3f989ef93fd6fa4bf7f9) | Could contains dummy Guild Members if this is a dm. Only the UserRef field is filled.
+`public inline  `[`CMessage`](#class_discord_bot_1_1_c_message_1a55fd3fbfdfe4afd71e33b9f90affedfe)`()` | 
+`public inline  `[`~CMessage`](#class_discord_bot_1_1_c_message_1aec198de03a27cfc7e002a500e57dfeaa)`()` | 
+
+## Members
+
+#### `public std::string `[`ID`](#class_discord_bot_1_1_c_message_1a7a53bb31a9e5b4fd909180029da04635) 
+
+#### `public Channel `[`ChannelRef`](#class_discord_bot_1_1_c_message_1a8e26146cfc81b9d94346fa57aded3da3) 
+
+Could contain a dummy channel if this is a dm. Only the id field is filled.
+
+#### `public Guild `[`GuildRef`](#class_discord_bot_1_1_c_message_1a9e56f2ac122f8e85bfdfa3ec0cb41cdf) 
+
+#### `public User `[`Author`](#class_discord_bot_1_1_c_message_1a478712162f52c1fd8eaceb34d37a7df4) 
+
+#### `public GuildMember `[`Member`](#class_discord_bot_1_1_c_message_1ae307f3d66e300f416fe900babcac02fe) 
+
+#### `public std::string `[`Content`](#class_discord_bot_1_1_c_message_1a9d8b5b19b2f2681bf667c12dded99408) 
+
+#### `public std::string `[`Timestamp`](#class_discord_bot_1_1_c_message_1aaef6e26d58cd5a2f6b022871c593c9c7) 
+
+#### `public std::string `[`EditedTimestamp`](#class_discord_bot_1_1_c_message_1a4a9a0e4a4225f8be7beecaab3fdb4da9) 
+
+#### `public bool `[`Mention`](#class_discord_bot_1_1_c_message_1aba8b8ad64a7290aad1cddec122ef0c8c) 
+
+#### `public std::vector< GuildMember > `[`Mentions`](#class_discord_bot_1_1_c_message_1ad48c8b4044df3f989ef93fd6fa4bf7f9) 
+
+Could contains dummy Guild Members if this is a dm. Only the UserRef field is filled.
+
+#### `public inline  `[`CMessage`](#class_discord_bot_1_1_c_message_1a55fd3fbfdfe4afd71e33b9f90affedfe)`()` 
+
+#### `public inline  `[`~CMessage`](#class_discord_bot_1_1_c_message_1aec198de03a27cfc7e002a500e57dfeaa)`()` 
+
+# class `DiscordBot::CPermissionOverwrites` 
+
+## Summary
+
+ Members                        | Descriptions                                
+--------------------------------|---------------------------------------------
+`public std::string `[`ID`](#class_discord_bot_1_1_c_permission_overwrites_1af52b486d85023db90aec1cad79bccfb8) | 
+`public std::string `[`Type`](#class_discord_bot_1_1_c_permission_overwrites_1a5c436755c934c804e9d28fef631a6257) | 
+`public int `[`Allow`](#class_discord_bot_1_1_c_permission_overwrites_1aed72e2480b83d72f857b6dde8f8ebaac) | 
+`public int `[`Deny`](#class_discord_bot_1_1_c_permission_overwrites_1a9f8d59be647ee5bba8045954c8d08ba2) | 
+`public inline  `[`CPermissionOverwrites`](#class_discord_bot_1_1_c_permission_overwrites_1ad9d49a0e9b578b14b8297c6b84fa529d)`()` | 
+`public inline  `[`~CPermissionOverwrites`](#class_discord_bot_1_1_c_permission_overwrites_1ac0da1205cbdc36ed7268e68fc5d4f5e4)`()` | 
+
+## Members
+
+#### `public std::string `[`ID`](#class_discord_bot_1_1_c_permission_overwrites_1af52b486d85023db90aec1cad79bccfb8) 
+
+#### `public std::string `[`Type`](#class_discord_bot_1_1_c_permission_overwrites_1a5c436755c934c804e9d28fef631a6257) 
+
+#### `public int `[`Allow`](#class_discord_bot_1_1_c_permission_overwrites_1aed72e2480b83d72f857b6dde8f8ebaac) 
+
+#### `public int `[`Deny`](#class_discord_bot_1_1_c_permission_overwrites_1a9f8d59be647ee5bba8045954c8d08ba2) 
+
+#### `public inline  `[`CPermissionOverwrites`](#class_discord_bot_1_1_c_permission_overwrites_1ad9d49a0e9b578b14b8297c6b84fa529d)`()` 
+
+#### `public inline  `[`~CPermissionOverwrites`](#class_discord_bot_1_1_c_permission_overwrites_1ac0da1205cbdc36ed7268e68fc5d4f5e4)`()` 
+
+# class `DiscordBot::CSongInfo` 
+
+## Summary
+
+ Members                        | Descriptions                                
+--------------------------------|---------------------------------------------
+`public std::string `[`Name`](#class_discord_bot_1_1_c_song_info_1a4ab50f3381ca385501e9a14e9bb0b790) | 
+`public std::string `[`Path`](#class_discord_bot_1_1_c_song_info_1a4d3c329eb14587b7892b776db4803d09) | 
+`public std::string `[`Duration`](#class_discord_bot_1_1_c_song_info_1a0ae9799c8f2fe49c3961e0905815b455) | 
+`public inline  `[`CSongInfo`](#class_discord_bot_1_1_c_song_info_1aeeb154c69ac1221791a723c63010f9c1)`()` | 
+`public inline virtual  `[`~CSongInfo`](#class_discord_bot_1_1_c_song_info_1a25ad885220fd5df172eb71b6ee809f9a)`()` | 
+
+## Members
+
+#### `public std::string `[`Name`](#class_discord_bot_1_1_c_song_info_1a4ab50f3381ca385501e9a14e9bb0b790) 
+
+#### `public std::string `[`Path`](#class_discord_bot_1_1_c_song_info_1a4d3c329eb14587b7892b776db4803d09) 
+
+#### `public std::string `[`Duration`](#class_discord_bot_1_1_c_song_info_1a0ae9799c8f2fe49c3961e0905815b455) 
+
+#### `public inline  `[`CSongInfo`](#class_discord_bot_1_1_c_song_info_1aeeb154c69ac1221791a723c63010f9c1)`()` 
+
+#### `public inline virtual  `[`~CSongInfo`](#class_discord_bot_1_1_c_song_info_1a25ad885220fd5df172eb71b6ee809f9a)`()` 
+
+# class `DiscordBot::CUser` 
+
+## Summary
+
+ Members                        | Descriptions                                
+--------------------------------|---------------------------------------------
+`public std::string `[`ID`](#class_discord_bot_1_1_c_user_1a5952df82c18d116343d302c3aea715a0) | 
+`public std::string `[`Username`](#class_discord_bot_1_1_c_user_1a1139160066cbbb8360788a3fb2080efa) | 
+`public std::string `[`Discriminator`](#class_discord_bot_1_1_c_user_1a447cbb88ae3cd755a55d296abd39d8d0) | 
+`public std::string `[`Avatar`](#class_discord_bot_1_1_c_user_1a0103b9fd4524e4cb5e7539a9355d7547) | 
+`public bool `[`Bot`](#class_discord_bot_1_1_c_user_1a6f238117c633bd5ea92261c4664b17b0) | 
+`public bool `[`System`](#class_discord_bot_1_1_c_user_1aa349dfb0de5fd764ab40c10cf28489ce) | 
+`public bool `[`MFAEnabled`](#class_discord_bot_1_1_c_user_1ae223e7c22e47d623b29102d153d4e4e0) | 
+`public std::string `[`Locale`](#class_discord_bot_1_1_c_user_1ae3c454dfc0dc20862672536c752d7557) | 
+`public bool `[`Verified`](#class_discord_bot_1_1_c_user_1aff1d1da1fbcdb2a7cdd790cb35b68e77) | 
+`public std::string `[`Email`](#class_discord_bot_1_1_c_user_1a15414b6513a3821e0b0d1dc6f1433bb4) | 
+`public UserFlags `[`Flags`](#class_discord_bot_1_1_c_user_1a7b984248ace5c45ddc234b48193f1c54) | 
+`public PremiumTypes `[`PremiumType`](#class_discord_bot_1_1_c_user_1a8ec5a1e09a2af5464d63dbca27768141) | 
+`public UserFlags `[`PublicFlags`](#class_discord_bot_1_1_c_user_1ad7ae7b4b87416dfa408c1bc9ec008981) | 
+`public inline  `[`CUser`](#class_discord_bot_1_1_c_user_1a43eb10cf753d91feb8088424cc063a62)`()` | 
+`public inline  `[`~CUser`](#class_discord_bot_1_1_c_user_1abe219ea84f96bb36e5e3106f8427c25f)`()` | 
+
+## Members
+
+#### `public std::string `[`ID`](#class_discord_bot_1_1_c_user_1a5952df82c18d116343d302c3aea715a0) 
+
+#### `public std::string `[`Username`](#class_discord_bot_1_1_c_user_1a1139160066cbbb8360788a3fb2080efa) 
+
+#### `public std::string `[`Discriminator`](#class_discord_bot_1_1_c_user_1a447cbb88ae3cd755a55d296abd39d8d0) 
+
+#### `public std::string `[`Avatar`](#class_discord_bot_1_1_c_user_1a0103b9fd4524e4cb5e7539a9355d7547) 
+
+#### `public bool `[`Bot`](#class_discord_bot_1_1_c_user_1a6f238117c633bd5ea92261c4664b17b0) 
+
+#### `public bool `[`System`](#class_discord_bot_1_1_c_user_1aa349dfb0de5fd764ab40c10cf28489ce) 
+
+#### `public bool `[`MFAEnabled`](#class_discord_bot_1_1_c_user_1ae223e7c22e47d623b29102d153d4e4e0) 
+
+#### `public std::string `[`Locale`](#class_discord_bot_1_1_c_user_1ae3c454dfc0dc20862672536c752d7557) 
+
+#### `public bool `[`Verified`](#class_discord_bot_1_1_c_user_1aff1d1da1fbcdb2a7cdd790cb35b68e77) 
+
+#### `public std::string `[`Email`](#class_discord_bot_1_1_c_user_1a15414b6513a3821e0b0d1dc6f1433bb4) 
+
+#### `public UserFlags `[`Flags`](#class_discord_bot_1_1_c_user_1a7b984248ace5c45ddc234b48193f1c54) 
+
+#### `public PremiumTypes `[`PremiumType`](#class_discord_bot_1_1_c_user_1a8ec5a1e09a2af5464d63dbca27768141) 
+
+#### `public UserFlags `[`PublicFlags`](#class_discord_bot_1_1_c_user_1ad7ae7b4b87416dfa408c1bc9ec008981) 
+
+#### `public inline  `[`CUser`](#class_discord_bot_1_1_c_user_1a43eb10cf753d91feb8088424cc063a62)`()` 
+
+#### `public inline  `[`~CUser`](#class_discord_bot_1_1_c_user_1abe219ea84f96bb36e5e3106f8427c25f)`()` 
+
+# class `DiscordBot::CVoiceState` 
+
+## Summary
+
+ Members                        | Descriptions                                
+--------------------------------|---------------------------------------------
+`public Guild `[`GuildRef`](#class_discord_bot_1_1_c_voice_state_1a9c5365fcc6ed2138559490ebca83b361) | 
+`public Channel `[`ChannelRef`](#class_discord_bot_1_1_c_voice_state_1a226f21040d7df272bfc4305a963479c2) | 
+`public User `[`UserRef`](#class_discord_bot_1_1_c_voice_state_1a32809ad2a9d9a2bbc222b501f35a031e) | 
+`public std::string `[`SessionID`](#class_discord_bot_1_1_c_voice_state_1a9d13a5843d4267665732e820552bb083) | 
+`public bool `[`Deaf`](#class_discord_bot_1_1_c_voice_state_1a50efc71ca2aa6f58c0d21db5cd318a94) | 
+`public bool `[`Mute`](#class_discord_bot_1_1_c_voice_state_1a104f83f126700fb75c22e7c789ab446c) | 
+`public bool `[`SelfDeaf`](#class_discord_bot_1_1_c_voice_state_1a70bc7a5cfef1380cc23f748473a61a6f) | 
+`public bool `[`SelfMute`](#class_discord_bot_1_1_c_voice_state_1afd7e32c4e8045062507d7f1f02089970) | 
+`public bool `[`SelfStream`](#class_discord_bot_1_1_c_voice_state_1a7184f33d09185bac0d219d8b3d9f62a1) | 
+`public bool `[`Supress`](#class_discord_bot_1_1_c_voice_state_1a03a4107d6655535c7c8028800f6a8496) | 
+`public inline  `[`CVoiceState`](#class_discord_bot_1_1_c_voice_state_1a72add1f4bf4f9e4155eec27c2b54ff1b)`()` | 
+`public inline  `[`~CVoiceState`](#class_discord_bot_1_1_c_voice_state_1afbd50af849359a9137e452b70901cb73)`()` | 
+
+## Members
+
+#### `public Guild `[`GuildRef`](#class_discord_bot_1_1_c_voice_state_1a9c5365fcc6ed2138559490ebca83b361) 
+
+#### `public Channel `[`ChannelRef`](#class_discord_bot_1_1_c_voice_state_1a226f21040d7df272bfc4305a963479c2) 
+
+#### `public User `[`UserRef`](#class_discord_bot_1_1_c_voice_state_1a32809ad2a9d9a2bbc222b501f35a031e) 
+
+#### `public std::string `[`SessionID`](#class_discord_bot_1_1_c_voice_state_1a9d13a5843d4267665732e820552bb083) 
+
+#### `public bool `[`Deaf`](#class_discord_bot_1_1_c_voice_state_1a50efc71ca2aa6f58c0d21db5cd318a94) 
+
+#### `public bool `[`Mute`](#class_discord_bot_1_1_c_voice_state_1a104f83f126700fb75c22e7c789ab446c) 
+
+#### `public bool `[`SelfDeaf`](#class_discord_bot_1_1_c_voice_state_1a70bc7a5cfef1380cc23f748473a61a6f) 
+
+#### `public bool `[`SelfMute`](#class_discord_bot_1_1_c_voice_state_1afd7e32c4e8045062507d7f1f02089970) 
+
+#### `public bool `[`SelfStream`](#class_discord_bot_1_1_c_voice_state_1a7184f33d09185bac0d219d8b3d9f62a1) 
+
+#### `public bool `[`Supress`](#class_discord_bot_1_1_c_voice_state_1a03a4107d6655535c7c8028800f6a8496) 
+
+#### `public inline  `[`CVoiceState`](#class_discord_bot_1_1_c_voice_state_1a72add1f4bf4f9e4155eec27c2b54ff1b)`()` 
+
+#### `public inline  `[`~CVoiceState`](#class_discord_bot_1_1_c_voice_state_1afbd50af849359a9137e452b70901cb73)`()` 
+
+# class `DiscordBot::IAudioSource` 
+
+Interface for voice connections.
+
+## Summary
+
+ Members                        | Descriptions                                
+--------------------------------|---------------------------------------------
+`public inline  `[`IAudioSource`](#class_discord_bot_1_1_i_audio_source_1a7f978062ea568cacd1d7f5472a0eb06c)`()` | 
+`public uint32_t `[`OnRead`](#class_discord_bot_1_1_i_audio_source_1aa7ae436ff71e9fda2565bc890d025695)`(uint16_t * Buf,uint32_t Samples)` | Called if more audio data is needed.
+`public inline  `[`~IAudioSource`](#class_discord_bot_1_1_i_audio_source_1a8097fb79fcbf074d78da475261db54d5)`()` | 
+
+## Members
+
+#### `public inline  `[`IAudioSource`](#class_discord_bot_1_1_i_audio_source_1a7f978062ea568cacd1d7f5472a0eb06c)`()` 
+
+#### `public uint32_t `[`OnRead`](#class_discord_bot_1_1_i_audio_source_1aa7ae436ff71e9fda2565bc890d025695)`(uint16_t * Buf,uint32_t Samples)` 
+
+Called if more audio data is needed.
+
+#### Parameters
+* `Buf` Buffer to fill. 
+
+* `Samples` Samples per channel. The complete buffer size if Samples * Channelcount. The channel count used by this library is 2.
+
+The audio samplerate must 48000 Hz and stereo.
+
+#### Returns
+Must return the filled samples. If the return value is smaller than the Samples parameter, the playback is stopped after sending.
+
+#### `public inline  `[`~IAudioSource`](#class_discord_bot_1_1_i_audio_source_1a8097fb79fcbf074d78da475261db54d5)`()` 
+
+# class `DiscordBot::ICommand` 
+
+Interface to handle commands.
+
+## Summary
+
+ Members                        | Descriptions                                
+--------------------------------|---------------------------------------------
+`public  `[`ICommand`](#class_discord_bot_1_1_i_command_1ab194da594d22a02612dfe4cb56c32e9f)`() = default` | 
+`public void `[`OnExecute`](#class_discord_bot_1_1_i_command_1a217e8f34caf31e2ca3877903b87d0915)`(CommandContext Context)` | Called by the controller if a command with is associated with this instance, is called.
+`public virtual  `[`~ICommand`](#class_discord_bot_1_1_i_command_1a11307ced4250c78249e788d48deb790c)`() = default` | 
+`protected void `[`RegisterCommandHandler`](#class_discord_bot_1_1_i_command_1ad1680c51ba532da704fd0b37d3fd8763)`(const std::string & Cmd,OnExecuteCommand call)` | Registers a new command handler function.
+`typedef `[`OnExecuteCommand`](#class_discord_bot_1_1_i_command_1a18473ed2cf60dcd77cf85375d7fe8ce1) | 
+
+## Members
+
+#### `public  `[`ICommand`](#class_discord_bot_1_1_i_command_1ab194da594d22a02612dfe4cb56c32e9f)`() = default` 
+
+#### `public void `[`OnExecute`](#class_discord_bot_1_1_i_command_1a217e8f34caf31e2ca3877903b87d0915)`(CommandContext Context)` 
+
+Called by the controller if a command with is associated with this instance, is called.
+
+#### `public virtual  `[`~ICommand`](#class_discord_bot_1_1_i_command_1a11307ced4250c78249e788d48deb790c)`() = default` 
+
+#### `protected void `[`RegisterCommandHandler`](#class_discord_bot_1_1_i_command_1ad1680c51ba532da704fd0b37d3fd8763)`(const std::string & Cmd,OnExecuteCommand call)` 
+
+Registers a new command handler function.
+
+#### Parameters
+* `cmd` Command name. 
+
+* `call` Method to call.
+
+#### `typedef `[`OnExecuteCommand`](#class_discord_bot_1_1_i_command_1a18473ed2cf60dcd77cf85375d7fe8ce1) 
+
+# class `DiscordBot::IController` 
+
+Controller interface which receives events from the client.
+
+All callbacks can called from different threads.
+
+## Summary
+
+ Members                        | Descriptions                                
+--------------------------------|---------------------------------------------
+`public  `[`IController`](#class_discord_bot_1_1_i_controller_1adee63126feec42deb989d2210f014359)`() = default` | 
+`public inline virtual void `[`OnReady`](#class_discord_bot_1_1_i_controller_1a3bd7ab597aa0d5df8d178b30664a30a3)`()` | Called if the handshake with discord is finished.
+`public inline virtual void `[`OnVoiceStateUpdate`](#class_discord_bot_1_1_i_controller_1ae66eb3a255a5c34d0f4399fa02038332)`(Guild guild,GuildMember Member)` | Called if the voice state of a guild member updates. Eg. move, connect, disconnect.
+`public void `[`OnMessage`](#class_discord_bot_1_1_i_controller_1a3c2ec985bfcf6944485e7944f321ab79)`(Message msg)` | Called if a new message was sended. Process the message and call associated commands.
+`public inline virtual void `[`OnEndSpeaking`](#class_discord_bot_1_1_i_controller_1ab1898d266f6355a43d9aa6026ca0ec18)`(Guild guild)` | Called if a audio source finished playing.
+`public inline virtual void `[`OnResume`](#class_discord_bot_1_1_i_controller_1adceb55f3e9f22da4a5e9446652e5ade8)`()` | Called if the client resumes the session with discord.
+`public inline virtual void `[`OnDisconnect`](#class_discord_bot_1_1_i_controller_1a9fc8cbcc94f3a5b2e7c8073b2df71eb1)`()` | Called if the bot lose the connection to discord or when the bot quits.
+`public inline virtual void `[`OnQuit`](#class_discord_bot_1_1_i_controller_1a1fcb192e22635e661f2a0b43ccef57cc)`()` | Called if.
+`public virtual  `[`~IController`](#class_discord_bot_1_1_i_controller_1a38826f2f536f6d9f9612d3b923ad6cfc)`() = default` | 
+`protected `[`IDiscordClient`](#class_discord_bot_1_1_i_discord_client)` * `[`Client`](#class_discord_bot_1_1_i_controller_1aa9ba92b3d7e99b9c233bd5f1e7cb190f) | 
+`protected std::string `[`Prefix`](#class_discord_bot_1_1_i_controller_1a54494f20ea740359fe5cb12a72096d5b) | Command prefix.
+`protected template<>`  <br/>`inline void `[`RegisterCommand`](#class_discord_bot_1_1_i_controller_1a7997587f2ee921c49c0325dea2ce7433)`(`[`SCommandDescription`](#struct_discord_bot_1_1_s_command_description)` Desc,Args ... args)` | 
+`protected inline virtual void `[`OnMessage`](#class_discord_bot_1_1_i_controller_1a8ced2c48863dc1be897b389a80e9bd67)`(Message msg,bool & Handled)` | Called if a new message was sended.
+
+## Members
+
+#### `public  `[`IController`](#class_discord_bot_1_1_i_controller_1adee63126feec42deb989d2210f014359)`() = default` 
+
+#### `public inline virtual void `[`OnReady`](#class_discord_bot_1_1_i_controller_1a3bd7ab597aa0d5df8d178b30664a30a3)`()` 
+
+Called if the handshake with discord is finished.
+
+#### `public inline virtual void `[`OnVoiceStateUpdate`](#class_discord_bot_1_1_i_controller_1ae66eb3a255a5c34d0f4399fa02038332)`(Guild guild,GuildMember Member)` 
+
+Called if the voice state of a guild member updates. Eg. move, connect, disconnect.
+
+#### Parameters
+* `guild` Guild wich contains the member 
+
+* `Member` Member which voice states has been updated.
+
+#### `public void `[`OnMessage`](#class_discord_bot_1_1_i_controller_1a3c2ec985bfcf6944485e7944f321ab79)`(Message msg)` 
+
+Called if a new message was sended. Process the message and call associated commands.
+
+Integrated help command "Prefix h" or "Prefix help".
+
+#### Parameters
+* `msg` Message object. See 
+
+**See also**: ::CMessage for more informations.
+
+#### `public inline virtual void `[`OnEndSpeaking`](#class_discord_bot_1_1_i_controller_1ab1898d266f6355a43d9aa6026ca0ec18)`(Guild guild)` 
+
+Called if a audio source finished playing.
+
+#### Parameters
+* `guild` Guild where the audio source finished.
+
+#### `public inline virtual void `[`OnResume`](#class_discord_bot_1_1_i_controller_1adceb55f3e9f22da4a5e9446652e5ade8)`()` 
+
+Called if the client resumes the session with discord.
+
+#### `public inline virtual void `[`OnDisconnect`](#class_discord_bot_1_1_i_controller_1a9fc8cbcc94f3a5b2e7c8073b2df71eb1)`()` 
+
+Called if the bot lose the connection to discord or when the bot quits.
+
+#### `public inline virtual void `[`OnQuit`](#class_discord_bot_1_1_i_controller_1a1fcb192e22635e661f2a0b43ccef57cc)`()` 
+
+Called if.
+
+**See also**: [IDiscordClient::Quit()](#class_discord_bot_1_1_i_discord_client_1a77b237606fccc1afeddb1556bad6d955) is called.
+
+In some situations the Quit() method is called internally from the client. This occurs if there is a huge error.
+
+#### `public virtual  `[`~IController`](#class_discord_bot_1_1_i_controller_1a38826f2f536f6d9f9612d3b923ad6cfc)`() = default` 
+
+#### `protected `[`IDiscordClient`](#class_discord_bot_1_1_i_discord_client)` * `[`Client`](#class_discord_bot_1_1_i_controller_1aa9ba92b3d7e99b9c233bd5f1e7cb190f) 
+
+#### `protected std::string `[`Prefix`](#class_discord_bot_1_1_i_controller_1a54494f20ea740359fe5cb12a72096d5b) 
+
+Command prefix.
+
+#### `protected template<>`  <br/>`inline void `[`RegisterCommand`](#class_discord_bot_1_1_i_controller_1a7997587f2ee921c49c0325dea2ce7433)`(`[`SCommandDescription`](#struct_discord_bot_1_1_s_command_description)` Desc,Args ... args)` 
+
+#### `protected inline virtual void `[`OnMessage`](#class_discord_bot_1_1_i_controller_1a8ced2c48863dc1be897b389a80e9bd67)`(Message msg,bool & Handled)` 
+
+Called if a new message was sended.
+
+#### Parameters
+* `msg` Message object. See 
+
+**See also**: ::CMessage for more informations. 
+
+#### Parameters
+* `Handled` Set to true if no command which is associated with the message should called.
+
+# class `DiscordBot::IDiscordClient` 
+
+## Summary
+
+ Members                        | Descriptions                                
+--------------------------------|---------------------------------------------
+`public inline  `[`IDiscordClient`](#class_discord_bot_1_1_i_discord_client_1af4dcaa48b418a83ff2a50c61750b676a)`()` | 
+`public template<>`  <br/>`inline void `[`RegisterController`](#class_discord_bot_1_1_i_discord_client_1a040cc1da9bae74fcd74cab86edcd2fc2)`(Args &&... args)` | Registers a controller for this client. This controller receives all events of the client. See.
+`public template<>`  <br/>`inline void `[`RegisterMusicQueue`](#class_discord_bot_1_1_i_discord_client_1abd3b3e9d68d83e2d4fa7033e877b4626)`(Args &&... args)` | Registers a music queue template for this client. This queue type will created for each connected voice server and handles the audio.
+`public inline Controller `[`GetCurrentController`](#class_discord_bot_1_1_i_discord_client_1aed9c1f3ebbf00027c652bbbd5f1f2d5a)`()` | #### Returns
+`public void `[`AddToQueue`](#class_discord_bot_1_1_i_discord_client_1a9a9277a4ce79e8e8b618a3d30f8aa1ef)`(Guild guild,SongInfo Info)` | Adds a song to the music queue.
+`public bool `[`StartSpeaking`](#class_discord_bot_1_1_i_discord_client_1a82c7f5b7a509e4fa039fa3629e92ee74)`(Channel channel)` | Connects to the given channel and uses the queue to speak.
+`public bool `[`StartSpeaking`](#class_discord_bot_1_1_i_discord_client_1a6e06f669fdb311c7f749867e1e141f8c)`(Channel channel,AudioSource source)` | Connects to the given channel and uses the source to speak.
+`public void `[`PauseSpeaking`](#class_discord_bot_1_1_i_discord_client_1a0534158e6645b013430306740d33f820)`(Guild guild)` | Pauses the audio source. Call.
+`public void `[`ResumeSpeaking`](#class_discord_bot_1_1_i_discord_client_1ae7a5041c334af8a002a7cf74c0cd9d30)`(Guild guild)` | Resumes the audio source.
+`public void `[`StopSpeaking`](#class_discord_bot_1_1_i_discord_client_1ad116e7f0ea9d26dbbddc5d8734a5aa56)`(Guild guild)` | Stops the audio source.
+`public void `[`RemoveSong`](#class_discord_bot_1_1_i_discord_client_1aa6baeb4247fc587157fc63d818d5d154)`(Channel channel,size_t Index)` | Removes a song from the queue by its index.
+`public void `[`RemoveSong`](#class_discord_bot_1_1_i_discord_client_1a984b99648d9efee75c546ecdd02bb7e5)`(Channel channel,const std::string & Name)` | Removes a song from the queue by its title or part of the title.
+`public void `[`Join`](#class_discord_bot_1_1_i_discord_client_1a7c94dca38b8e6a85c55e197facf5d90b)`(Channel channel)` | Joins a audio channel.
+`public void `[`Leave`](#class_discord_bot_1_1_i_discord_client_1a804386469586ccf5f07ecbe2081e6d10)`(Guild guild)` | Leaves the audio channel.
+`public void `[`SendMessage`](#class_discord_bot_1_1_i_discord_client_1adf448d2431aa2bd81231a84f76783f39)`(Channel channel,const std::string Text,Embed embed,bool TTS)` | Sends a message to a given channel.
+`public AudioSource `[`GetAudioSource`](#class_discord_bot_1_1_i_discord_client_1af8b9bc5e74a41864df1f0097b156fd56)`(Guild guild)` | #### Returns
+`public MusicQueue `[`GetMusicQueue`](#class_discord_bot_1_1_i_discord_client_1ae793b7f726404d4847fb1e2175afea29)`(Guild guild)` | #### Returns
+`public bool `[`IsPlaying`](#class_discord_bot_1_1_i_discord_client_1a959ba88e7bd473b5215aaaa8fa5f3810)`(Guild guild)` | #### Returns
+`public void `[`Run`](#class_discord_bot_1_1_i_discord_client_1a691afe8d9b78ddc0fd0ab6dab7fa84b3)`()` | Runs the bot. The call returns if you calls.
+`public void `[`Quit`](#class_discord_bot_1_1_i_discord_client_1a77b237606fccc1afeddb1556bad6d955)`()` | Quits the bot. And disconnects all voice states.
+`public User `[`GetBotUser`](#class_discord_bot_1_1_i_discord_client_1a67ffca8f161f8959646a678aa3e228eb)`()` | #### Returns
+`public inline virtual  `[`~IDiscordClient`](#class_discord_bot_1_1_i_discord_client_1a8e0aaafccdbb6aa04007912a6139967e)`()` | 
+`protected Controller `[`m_Controller`](#class_discord_bot_1_1_i_discord_client_1aefad0a44ac971140da71f8ef2f9306a1) | 
+`protected Factory `[`m_QueueFactory`](#class_discord_bot_1_1_i_discord_client_1a9befa9ff7d23d2fe616064aef6d1f1ba) | 
+
+## Members
+
+#### `public inline  `[`IDiscordClient`](#class_discord_bot_1_1_i_discord_client_1af4dcaa48b418a83ff2a50c61750b676a)`()` 
+
+#### `public template<>`  <br/>`inline void `[`RegisterController`](#class_discord_bot_1_1_i_discord_client_1a040cc1da9bae74fcd74cab86edcd2fc2)`(Args &&... args)` 
+
+Registers a controller for this client. This controller receives all events of the client. See.
+
+**See also**: [IController](#class_discord_bot_1_1_i_controller) for more informations.
+
+#### Parameters
+* `...Args` Arguments which are passed to the constructer of the controller.
+
+#### `public template<>`  <br/>`inline void `[`RegisterMusicQueue`](#class_discord_bot_1_1_i_discord_client_1abd3b3e9d68d83e2d4fa7033e877b4626)`(Args &&... args)` 
+
+Registers a music queue template for this client. This queue type will created for each connected voice server and handles the audio.
+
+#### Parameters
+* `...Args` Arguments which are passed to the constructer of the music queue.
+
+#### `public inline Controller `[`GetCurrentController`](#class_discord_bot_1_1_i_discord_client_1aed9c1f3ebbf00027c652bbbd5f1f2d5a)`()` 
+
+#### Returns
+Gets the controller which is associated with the client.
+
+#### `public void `[`AddToQueue`](#class_discord_bot_1_1_i_discord_client_1a9a9277a4ce79e8e8b618a3d30f8aa1ef)`(Guild guild,SongInfo Info)` 
+
+Adds a song to the music queue.
+
+#### Parameters
+* `guild` The guild which is associated with the queue. 
+
+* `Info` Song informations.
+
+#### `public bool `[`StartSpeaking`](#class_discord_bot_1_1_i_discord_client_1a82c7f5b7a509e4fa039fa3629e92ee74)`(Channel channel)` 
+
+Connects to the given channel and uses the queue to speak.
+
+#### Parameters
+* `channel` The voice channel to connect to.
+
+#### Returns
+Returns true if the connection succeeded.
+
+#### `public bool `[`StartSpeaking`](#class_discord_bot_1_1_i_discord_client_1a6e06f669fdb311c7f749867e1e141f8c)`(Channel channel,AudioSource source)` 
+
+Connects to the given channel and uses the source to speak.
+
+#### Parameters
+* `channel` The voice channel to connect to. 
+
+* `source` The audio source for speaking.
+
+#### Returns
+Returns true if the connection succeeded.
+
+#### `public void `[`PauseSpeaking`](#class_discord_bot_1_1_i_discord_client_1a0534158e6645b013430306740d33f820)`(Guild guild)` 
+
+Pauses the audio source. Call.
+
+**See also**: [ResumeSpeaking](#class_discord_bot_1_1_i_discord_client_1ae7a5041c334af8a002a7cf74c0cd9d30) to continue streaming.
+
+#### Parameters
+* `guild` The guild to pause.
+
+#### `public void `[`ResumeSpeaking`](#class_discord_bot_1_1_i_discord_client_1ae7a5041c334af8a002a7cf74c0cd9d30)`(Guild guild)` 
+
+Resumes the audio source.
+
+#### Parameters
+* `guild` The guild to resume.
+
+#### `public void `[`StopSpeaking`](#class_discord_bot_1_1_i_discord_client_1ad116e7f0ea9d26dbbddc5d8734a5aa56)`(Guild guild)` 
+
+Stops the audio source.
+
+#### Parameters
+* `guild` The guild to stop.
+
+#### `public void `[`RemoveSong`](#class_discord_bot_1_1_i_discord_client_1aa6baeb4247fc587157fc63d818d5d154)`(Channel channel,size_t Index)` 
+
+Removes a song from the queue by its index.
+
+#### `public void `[`RemoveSong`](#class_discord_bot_1_1_i_discord_client_1a984b99648d9efee75c546ecdd02bb7e5)`(Channel channel,const std::string & Name)` 
+
+Removes a song from the queue by its title or part of the title.
+
+#### `public void `[`Join`](#class_discord_bot_1_1_i_discord_client_1a7c94dca38b8e6a85c55e197facf5d90b)`(Channel channel)` 
+
+Joins a audio channel.
+
+#### Parameters
+* `channel` The voice channel to join.
+
+#### `public void `[`Leave`](#class_discord_bot_1_1_i_discord_client_1a804386469586ccf5f07ecbe2081e6d10)`(Guild guild)` 
+
+Leaves the audio channel.
+
+#### Parameters
+* `guild` The guild to leave the voice channel.
+
+#### `public void `[`SendMessage`](#class_discord_bot_1_1_i_discord_client_1adf448d2431aa2bd81231a84f76783f39)`(Channel channel,const std::string Text,Embed embed,bool TTS)` 
+
+Sends a message to a given channel.
+
+#### Parameters
+* `channel` Text channel which will receive the message. 
+
+* `Text` Text to send; 
+
+* `TTS` True to enable tts.
+
+#### `public AudioSource `[`GetAudioSource`](#class_discord_bot_1_1_i_discord_client_1af8b9bc5e74a41864df1f0097b156fd56)`(Guild guild)` 
+
+#### Returns
+Returns the audio source for the given guild. Null if there is no audio source available.
+
+#### `public MusicQueue `[`GetMusicQueue`](#class_discord_bot_1_1_i_discord_client_1ae793b7f726404d4847fb1e2175afea29)`(Guild guild)` 
+
+#### Returns
+Returns the music queue for the given guild. Null if there is no music queue available.
+
+#### `public bool `[`IsPlaying`](#class_discord_bot_1_1_i_discord_client_1a959ba88e7bd473b5215aaaa8fa5f3810)`(Guild guild)` 
+
+#### Returns
+Returns true if a audio source is playing in the given guild.
+
+#### `public void `[`Run`](#class_discord_bot_1_1_i_discord_client_1a691afe8d9b78ddc0fd0ab6dab7fa84b3)`()` 
+
+Runs the bot. The call returns if you calls.
+
+**See also**: [Quit()](#class_discord_bot_1_1_i_discord_client_1a77b237606fccc1afeddb1556bad6d955).
+
+#### `public void `[`Quit`](#class_discord_bot_1_1_i_discord_client_1a77b237606fccc1afeddb1556bad6d955)`()` 
+
+Quits the bot. And disconnects all voice states.
+
+#### `public User `[`GetBotUser`](#class_discord_bot_1_1_i_discord_client_1a67ffca8f161f8959646a678aa3e228eb)`()` 
+
+#### Returns
+Gets the bot user.
+
+#### `public inline virtual  `[`~IDiscordClient`](#class_discord_bot_1_1_i_discord_client_1a8e0aaafccdbb6aa04007912a6139967e)`()` 
+
+#### `protected Controller `[`m_Controller`](#class_discord_bot_1_1_i_discord_client_1aefad0a44ac971140da71f8ef2f9306a1) 
+
+#### `protected Factory `[`m_QueueFactory`](#class_discord_bot_1_1_i_discord_client_1a9befa9ff7d23d2fe616064aef6d1f1ba) 
+
+# class `DiscordBot::IFactory` 
+
+## Summary
+
+ Members                        | Descriptions                                
+--------------------------------|---------------------------------------------
+`public inline  `[`IFactory`](#class_discord_bot_1_1_i_factory_1a86b264a34905d25188dfbcc05b4e34ea)`()` | 
+`public std::shared_ptr< Base > `[`Create`](#class_discord_bot_1_1_i_factory_1a23334f77cd25b41f895303e237e1aa2c)`()` | 
+`public inline  `[`~IFactory`](#class_discord_bot_1_1_i_factory_1ae6c4c7bdf6ff778b73635d1592e6c843)`()` | 
+
+## Members
+
+#### `public inline  `[`IFactory`](#class_discord_bot_1_1_i_factory_1a86b264a34905d25188dfbcc05b4e34ea)`()` 
+
+#### `public std::shared_ptr< Base > `[`Create`](#class_discord_bot_1_1_i_factory_1a23334f77cd25b41f895303e237e1aa2c)`()` 
+
+#### `public inline  `[`~IFactory`](#class_discord_bot_1_1_i_factory_1ae6c4c7bdf6ff778b73635d1592e6c843)`()` 
+
+# class `DiscordBot::IMusicQueue` 
+
+Thread safe music queue interface.
+
+## Summary
+
+ Members                        | Descriptions                                
+--------------------------------|---------------------------------------------
+`public inline  `[`IMusicQueue`](#class_discord_bot_1_1_i_music_queue_1aa3b772d0bb86ba8ece4eb2aef39ebe71)`()` | 
+`public virtual void `[`AddSong`](#class_discord_bot_1_1_i_music_queue_1a2a986f305007bd1889c7f089f9311c89)`(SongInfo Info)` | Adds a song to the queue. Calls OnUpdate after the song is added. Called from the client.
+`public virtual void `[`RemoveSong`](#class_discord_bot_1_1_i_music_queue_1ab8094ea664620c58ee44a2f6e6b49215)`(size_t Index)` | Removes a song at a given index. Calls OnRemove after removing the song.
+`public virtual void `[`RemoveSong`](#class_discord_bot_1_1_i_music_queue_1a0ca9dbd15bcb24fd6a28be737c6c9845)`(std::string Name)` | Removes a song with a given name. Calls OnRemove after removing the song.
+`public virtual void `[`ClearQueue`](#class_discord_bot_1_1_i_music_queue_1ac04de247d8f7af6e82a97a40d80ab2c2)`()` | Called if the queue finished playing. Calls OnRemove for each element.
+`public virtual AudioSource `[`Next`](#class_discord_bot_1_1_i_music_queue_1a700a03cb50b7e1608d766df77df07202)`()` | #### Returns
+`public bool `[`HasNext`](#class_discord_bot_1_1_i_music_queue_1a60f6524ef3e03e48c1f88d41205100bb)`()` | #### Returns
+`public inline bool `[`NeedWait`](#class_discord_bot_1_1_i_music_queue_1a6ab84ffe6021fb9b3555e9f98500e463)`()` | Returns true if a song is not ready.
+`public inline void `[`SetGuildID`](#class_discord_bot_1_1_i_music_queue_1a3cbb75f8a9c443fad31929c5db914735)`(const std::string & ID)` | 
+`public inline void `[`SetOnWaitFinishCallback`](#class_discord_bot_1_1_i_music_queue_1a56b2a483858bf7cab32a630c0643600e)`(OnWaitFinish Call)` | Called by the client to the on wait finish callback.
+`public inline virtual  `[`~IMusicQueue`](#class_discord_bot_1_1_i_music_queue_1a0493307a30be6a1e2875baca48b08208)`()` | 
+`protected SongInfo `[`GetSong`](#class_discord_bot_1_1_i_music_queue_1a675deb083b627931cf76d6129bf6030e)`(size_t Index)` | #### Returns
+`protected size_t `[`GetQueueIndex`](#class_discord_bot_1_1_i_music_queue_1ac00ed9e8fca62a7e95449093fca74aaf)`()` | #### Returns
+`protected size_t `[`GetQueueSize`](#class_discord_bot_1_1_i_music_queue_1a8cfe9194240447bc3ae754af25061712)`()` | #### Returns
+`protected void `[`WaitFinished`](#class_discord_bot_1_1_i_music_queue_1ad122d557904a6b61db2c5b740bcb16bb)`()` | Should called after Wait, if the song becomes ready. Calls OnNext.
+`protected void `[`WaitFailed`](#class_discord_bot_1_1_i_music_queue_1ad5241edbbd9d54fca130eb1564b4e7d7)`()` | Should called after Wait, if the song becomes not ready. Calls indirect Next.
+`protected inline virtual void `[`OnUpdate`](#class_discord_bot_1_1_i_music_queue_1a4abec0a2e332c45adaa81fcc8d4c7a49)`(SongInfo Info,size_t Index)` | Called after adding songs to the queue.
+`protected inline virtual void `[`OnRemove`](#class_discord_bot_1_1_i_music_queue_1ae2e0b8194de947106cef4e0a91d86fb1)`(SongInfo Info,size_t Index)` | Called after removing a song from the queue.
+`protected inline virtual void `[`OnFinishPlaying`](#class_discord_bot_1_1_i_music_queue_1a9b8d03cdc79fbf9f655ff30337153bde)`(SongInfo Info)` | Called if the song is finished playing.
+`protected AudioSource `[`OnNext`](#class_discord_bot_1_1_i_music_queue_1a8f5ed440a6f52a21a5d2272dd198553e)`(SongInfo Info)` | Called by Next, if a audiosource if needed.
+
+## Members
+
+#### `public inline  `[`IMusicQueue`](#class_discord_bot_1_1_i_music_queue_1aa3b772d0bb86ba8ece4eb2aef39ebe71)`()` 
+
+#### `public virtual void `[`AddSong`](#class_discord_bot_1_1_i_music_queue_1a2a986f305007bd1889c7f089f9311c89)`(SongInfo Info)` 
+
+Adds a song to the queue. Calls OnUpdate after the song is added. Called from the client.
+
+#### Parameters
+* `Info` The new song to insert.
+
+#### `public virtual void `[`RemoveSong`](#class_discord_bot_1_1_i_music_queue_1ab8094ea664620c58ee44a2f6e6b49215)`(size_t Index)` 
+
+Removes a song at a given index. Calls OnRemove after removing the song.
+
+#### Parameters
+* `Index` The song index to remove.
+
+#### `public virtual void `[`RemoveSong`](#class_discord_bot_1_1_i_music_queue_1a0ca9dbd15bcb24fd6a28be737c6c9845)`(std::string Name)` 
+
+Removes a song with a given name. Calls OnRemove after removing the song.
+
+#### Parameters
+* `Name` Name or part of the name to remove.
+
+#### `public virtual void `[`ClearQueue`](#class_discord_bot_1_1_i_music_queue_1ac04de247d8f7af6e82a97a40d80ab2c2)`()` 
+
+Called if the queue finished playing. Calls OnRemove for each element.
+
+#### `public virtual AudioSource `[`Next`](#class_discord_bot_1_1_i_music_queue_1a700a03cb50b7e1608d766df77df07202)`()` 
+
+#### Returns
+Returns a audio source for the next song. If a song is not ready call Wait and return null.
+
+#### `public bool `[`HasNext`](#class_discord_bot_1_1_i_music_queue_1a60f6524ef3e03e48c1f88d41205100bb)`()` 
+
+#### Returns
+Returns true if there is a next song.
+
+#### `public inline bool `[`NeedWait`](#class_discord_bot_1_1_i_music_queue_1a6ab84ffe6021fb9b3555e9f98500e463)`()` 
+
+Returns true if a song is not ready.
+
+#### `public inline void `[`SetGuildID`](#class_discord_bot_1_1_i_music_queue_1a3cbb75f8a9c443fad31929c5db914735)`(const std::string & ID)` 
+
+#### `public inline void `[`SetOnWaitFinishCallback`](#class_discord_bot_1_1_i_music_queue_1a56b2a483858bf7cab32a630c0643600e)`(OnWaitFinish Call)` 
+
+Called by the client to the on wait finish callback.
+
+#### `public inline virtual  `[`~IMusicQueue`](#class_discord_bot_1_1_i_music_queue_1a0493307a30be6a1e2875baca48b08208)`()` 
+
+#### `protected SongInfo `[`GetSong`](#class_discord_bot_1_1_i_music_queue_1a675deb083b627931cf76d6129bf6030e)`(size_t Index)` 
+
+#### Returns
+Gets the song at a given index. Returns null if the index is out of bounds.
+
+#### `protected size_t `[`GetQueueIndex`](#class_discord_bot_1_1_i_music_queue_1ac00ed9e8fca62a7e95449093fca74aaf)`()` 
+
+#### Returns
+Gets the current queue index.
+
+#### `protected size_t `[`GetQueueSize`](#class_discord_bot_1_1_i_music_queue_1a8cfe9194240447bc3ae754af25061712)`()` 
+
+#### Returns
+Gets the current queue size.
+
+#### `protected void `[`WaitFinished`](#class_discord_bot_1_1_i_music_queue_1ad122d557904a6b61db2c5b740bcb16bb)`()` 
+
+Should called after Wait, if the song becomes ready. Calls OnNext.
+
+#### `protected void `[`WaitFailed`](#class_discord_bot_1_1_i_music_queue_1ad5241edbbd9d54fca130eb1564b4e7d7)`()` 
+
+Should called after Wait, if the song becomes not ready. Calls indirect Next.
+
+#### `protected inline virtual void `[`OnUpdate`](#class_discord_bot_1_1_i_music_queue_1a4abec0a2e332c45adaa81fcc8d4c7a49)`(SongInfo Info,size_t Index)` 
+
+Called after adding songs to the queue.
+
+#### Parameters
+* `Info` Song which was added. 
+
+* `Index` Index inside the queue.
+
+#### `protected inline virtual void `[`OnRemove`](#class_discord_bot_1_1_i_music_queue_1ae2e0b8194de947106cef4e0a91d86fb1)`(SongInfo Info,size_t Index)` 
+
+Called after removing a song from the queue.
+
+#### Parameters
+* `Info` Song which was removed. 
+
+* `Index` Old index inside the queue.
+
+#### `protected inline virtual void `[`OnFinishPlaying`](#class_discord_bot_1_1_i_music_queue_1a9b8d03cdc79fbf9f655ff30337153bde)`(SongInfo Info)` 
+
+Called if the song is finished playing.
+
+#### Parameters
+* `Info` Song which finished playing.
+
+#### `protected AudioSource `[`OnNext`](#class_discord_bot_1_1_i_music_queue_1a8f5ed440a6f52a21a5d2272dd198553e)`(SongInfo Info)` 
+
+Called by Next, if a audiosource if needed.
+
+#### Parameters
+* `Info` Song to play.
+
+#### Returns
+Returns a new audio source to play or null if the song isn't ready.
+
+# struct `DiscordBot::SCommandDescription` 
+
+Describes the command.
+
+## Summary
+
+ Members                        | Descriptions                                
+--------------------------------|---------------------------------------------
+`public std::string `[`Cmd`](#struct_discord_bot_1_1_s_command_description_1afa8eae597f4063dac71d496dbfb2d4e3) | Command name.
+`public std::string `[`Description`](#struct_discord_bot_1_1_s_command_description_1aeb5298fbc929f846b3a6c66ef7488c73) | Command description. Shows in the help dialog.
+`public int `[`ParamCount`](#struct_discord_bot_1_1_s_command_description_1a89f94766cc7539f84ef3ee83706a701a) | Expected parameter count.
+`public std::string `[`ParamDelimiter`](#struct_discord_bot_1_1_s_command_description_1ac19910ef0004f879b5419a730ecc9bc7) | Delimiter for multiple parameters.
+
+## Members
+
+#### `public std::string `[`Cmd`](#struct_discord_bot_1_1_s_command_description_1afa8eae597f4063dac71d496dbfb2d4e3) 
+
+Command name.
+
+#### `public std::string `[`Description`](#struct_discord_bot_1_1_s_command_description_1aeb5298fbc929f846b3a6c66ef7488c73) 
+
+Command description. Shows in the help dialog.
+
+#### `public int `[`ParamCount`](#struct_discord_bot_1_1_s_command_description_1a89f94766cc7539f84ef3ee83706a701a) 
+
+Expected parameter count.
+
+#### `public std::string `[`ParamDelimiter`](#struct_discord_bot_1_1_s_command_description_1ac19910ef0004f879b5419a730ecc9bc7) 
+
+Delimiter for multiple parameters.
+
+# struct `DiscordBot::CFactory::gen` 
+
+## Summary
+
+ Members                        | Descriptions                                
+--------------------------------|---------------------------------------------
+
+## Members
+
+# struct `DiscordBot::CFactory::gen< 0, S... >` 
+
+## Summary
+
+ Members                        | Descriptions                                
+--------------------------------|---------------------------------------------
+`typedef `[`Seq`](#struct_discord_bot_1_1_c_factory_1_1gen_3_010_00_01_s_8_8_8_01_4_1a93d18f0f3c7f9a5a23cd26602002c2e0) | 
+
+## Members
+
+#### `typedef `[`Seq`](#struct_discord_bot_1_1_c_factory_1_1gen_3_010_00_01_s_8_8_8_01_4_1a93d18f0f3c7f9a5a23cd26602002c2e0) 
+
+# struct `DiscordBot::CFactory::seq` 
+
+## Summary
+
+ Members                        | Descriptions                                
+--------------------------------|---------------------------------------------
+
+## Members
+
+Generated by [Moxygen](https://sourcey.com/moxygen)
