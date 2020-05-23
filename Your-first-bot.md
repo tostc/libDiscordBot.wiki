@@ -10,7 +10,7 @@ This chapter concentrates on the working with the library to create a simple "He
 
 Before you can to begin to write your own bot you need to register the bot by Discord. 
 1. You need a Discord Account. (I know you have one, because why you should a bot for discord, if you don't know or use Discord?)
-2. You need to go to (this)[https://discord.com/developers/applications] site. You must login with your Discord account in the web to use this site.
+2. You need to go to [this](https://discord.com/developers/applications) site. You must login with your Discord account in the web to use this site.
 3. You now see this website where you can see all your bots and applications you have registered. Now click on "New Application". After you clicked the button you must enter a name and hit "Create".
 [[images/new_app.png|new_app]]
 4. Now you see this page. Where you can add an app image(This is not the profile picture of the bot) and a description for the bot. You also see the client ID of the bot. In the left side bar you find the entry "Bot".
