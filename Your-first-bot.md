@@ -69,6 +69,7 @@ That's not much code but a huge amount to explain. First we include the client i
 `Note: Every client can only have one controller.`
 
 Now we can run our bot. Inside the terminal you should see following message(The URL and Date/Time can be different):
+
 `[ 2020-05-23 17:57:17 ] [ info ] Connected with Discord! wss://gateway.discord.gg/?v=6&encoding=json`
 
 This message means your bot is successfully connected to Discord and you should see him in the member list of your Guild as online. Maybe you think "Cool stuff, but where are the commands for the bot?". Ok a very justified question. The answer is simple currently there are no commands. But lets move on to create our first one. 
