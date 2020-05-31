@@ -13,11 +13,16 @@
 
  Members                        | Descriptions                                
 --------------------------------|---------------------------------------------
+`enum `[`AccessMode`](#_i_controller_8hpp_1a8e603eac4deec7f646df195f5272703c)            | Access modes for commands.
 `enum `[`Intent`](#_i_discord_client_8hpp_1a8ca3f125bd51825b5417e97b03d9fe0b)            | 
 `enum `[`ChannelTypes`](#_channel_8hpp_1a5612e2bc368a68a1148fca8ca3626dab)            | 
+`enum `[`Permission`](#_role_8hpp_1a2a6920ddf042babc0b2bd58c27497836)            | Permission bits for different roles. For more info see [here](https://discord.com/developers/docs/topics/permissions#permissions-bitwise-permission-flags).
 `enum `[`UserFlags`](#_user_8hpp_1a8733362fa0116c52af53b3bed9d27cb7)            | 
 `enum `[`PremiumTypes`](#_user_8hpp_1a87f15d92880eed83d467a131ee2e09c6)            | 
+`public DISCORDBOT_EXPORT std::string `[`AccessModeToString`](#_i_controller_8hpp_1a2aad6e8baf284e7d851df1043b7fb3a8)`(AccessMode Mode)`            | 
 `public inline Intent `[`operator\|`](#_i_discord_client_8hpp_1a694e838599e3ec1962b81f6823459540)`(Intent lhs,Intent rhs)`            | 
+`public inline Permission `[`operator\|`](#_role_8hpp_1a6f4b5b69e2b5ef40850362e97b873196)`(Permission lhs,Permission rhs)`            | 
+`public inline Permission `[`operator&`](#_role_8hpp_1a27c2bcc0e4b1411321261f35931ce2e8)`(Permission lhs,Permission rhs)`            | 
 `class `[`DiscordBot::CChannel`](#class_discord_bot_1_1_c_channel) | 
 `class `[`DiscordBot::CCommandContext`](#class_discord_bot_1_1_c_command_context) | Contains all informations about a command which was sended.
 `class `[`DiscordBot::CEmbed`](#class_discord_bot_1_1_c_embed) | 
@@ -26,11 +31,13 @@
 `class `[`DiscordBot::CGuildMember`](#class_discord_bot_1_1_c_guild_member) | 
 `class `[`DiscordBot::CMessage`](#class_discord_bot_1_1_c_message) | 
 `class `[`DiscordBot::CPermissionOverwrites`](#class_discord_bot_1_1_c_permission_overwrites) | 
+`class `[`DiscordBot::CRole`](#class_discord_bot_1_1_c_role) | 
 `class `[`DiscordBot::CSongInfo`](#class_discord_bot_1_1_c_song_info) | 
 `class `[`DiscordBot::CUser`](#class_discord_bot_1_1_c_user) | 
 `class `[`DiscordBot::CVoiceState`](#class_discord_bot_1_1_c_voice_state) | 
 `class `[`DiscordBot::IAudioSource`](#class_discord_bot_1_1_i_audio_source) | Interface for voice connections.
 `class `[`DiscordBot::ICommand`](#class_discord_bot_1_1_i_command) | Interface to handle commands.
+`class `[`DiscordBot::ICommandsConfig`](#class_discord_bot_1_1_i_commands_config) | 
 `class `[`DiscordBot::IController`](#class_discord_bot_1_1_i_controller) | Controller interface which receives events from the client.
 `class `[`DiscordBot::IDiscordClient`](#class_discord_bot_1_1_i_discord_client) | 
 `class `[`DiscordBot::IFactory`](#class_discord_bot_1_1_i_factory) | 
@@ -38,6 +45,16 @@
 `struct `[`DiscordBot::SCommandDescription`](#struct_discord_bot_1_1_s_command_description) | Describes the command.
 
 ## Members
+
+#### `enum `[`AccessMode`](#_i_controller_8hpp_1a8e603eac4deec7f646df195f5272703c) <a id="_i_controller_8hpp_1a8e603eac4deec7f646df195f5272703c"></a>
+
+ Values                         | Descriptions                                
+--------------------------------|---------------------------------------------
+OWNER            | This command can only be accessed by the owner.
+ROLE            | This command can only be accessed by a given role.
+EVERYBODY            | Free for all.
+
+Access modes for commands.
 
 #### `enum `[`Intent`](#_i_discord_client_8hpp_1a8ca3f125bd51825b5417e97b03d9fe0b) <a id="_i_discord_client_8hpp_1a8ca3f125bd51825b5417e97b03d9fe0b"></a>
 
@@ -72,6 +89,44 @@ GUILD_CATEGORY            |
 GUILD_NEWS            | 
 GUILD_STORE            | 
 
+#### `enum `[`Permission`](#_role_8hpp_1a2a6920ddf042babc0b2bd58c27497836) <a id="_role_8hpp_1a2a6920ddf042babc0b2bd58c27497836"></a>
+
+ Values                         | Descriptions                                
+--------------------------------|---------------------------------------------
+CREATE_INSTANT_INVITE            | Allows creation of instant invites, T, V.
+KICK_MEMBERS            | Allows kicking members.
+BAN_MEMBERS            | Allows banning members.
+ADMINISTRATOR            | Allows all permissions and bypasses channel permission overwrites.
+MANAGE_CHANNELS            | Allows management and editing of channels T, V.
+MANAGE_GUILD            | Allows management and editing of the guild.
+ADD_REACTIONS            | Allows for the addition of reactions to messages T.
+VIEW_AUDIT_LOG            | Allows for viewing of audit logs.
+PRIORITY_SPEAKER            | Allows for using priority speaker in a voice channel V.
+STREAM            | Allows the user to go live V.
+VIEW_CHANNEL            | Allows guild members to view a channel, which includes reading messages in text channels T, V.
+SEND_MESSAGES            | Allows for sending messages in a channel T.
+SEND_TTS_MESSAGES            | Allows for sending of /tts messages T.
+MANAGE_MESSAGES            | Allows for deletion of other users messages T.
+EMBED_LINKS            | Links sent by users with this permission will be auto-embedded T.
+ATTACH_FILES            | Allows for uploading images and files T.
+READ_MESSAGE_HISTORY            | Allows for reading of message history T.
+MENTION_EVERYONE            | Allows for using the @everyone tag to notify all users in a channel, and the @here tag to notify all online users in a channel T.
+USE_EXTERNAL_EMOJIS            | Allows the usage of custom emojis from other servers T.
+VIEW_GUILD_INSIGHTS            | Allows for viewing guild insights.
+CONNECT            | Allows for joining of a voice channel V.
+SPEAK            | Allows for speaking in a voice channel V.
+MUTE_MEMBERS            | Allows for muting members in a voice channel V.
+DEAFEN_MEMBERS            | Allows for deafening of members in a voice channel V.
+MOVE_MEMBERS            | Allows for moving of members between voice channels V.
+USE_VAD            | Allows for using voice-activity-detection in a voice channel V.
+CHANGE_NICKNAME            | Allows for modification of own nickname.
+MANAGE_NICKNAMES            | Allows for modification of other users nicknames.
+MANAGE_ROLES            | Allows management and editing of roles T, V.
+MANAGE_WEBHOOKS            | Allows management and editing of webhooks T, V.
+MANAGE_EMOJIS            | Allows management and editing of emojis.
+
+Permission bits for different roles. For more info see [here](https://discord.com/developers/docs/topics/permissions#permissions-bitwise-permission-flags).
+
 #### `enum `[`UserFlags`](#_user_8hpp_1a8733362fa0116c52af53b3bed9d27cb7) <a id="_user_8hpp_1a8733362fa0116c52af53b3bed9d27cb7"></a>
 
  Values                         | Descriptions                                
@@ -99,7 +154,13 @@ NONE            |
 NITRO_CLASSIC            | 
 NITRO            | 
 
+#### `public DISCORDBOT_EXPORT std::string `[`AccessModeToString`](#_i_controller_8hpp_1a2aad6e8baf284e7d851df1043b7fb3a8)`(AccessMode Mode)` <a id="_i_controller_8hpp_1a2aad6e8baf284e7d851df1043b7fb3a8"></a>
+
 #### `public inline Intent `[`operator|`](#_i_discord_client_8hpp_1a694e838599e3ec1962b81f6823459540)`(Intent lhs,Intent rhs)` <a id="_i_discord_client_8hpp_1a694e838599e3ec1962b81f6823459540"></a>
+
+#### `public inline Permission `[`operator|`](#_role_8hpp_1a6f4b5b69e2b5ef40850362e97b873196)`(Permission lhs,Permission rhs)` <a id="_role_8hpp_1a6f4b5b69e2b5ef40850362e97b873196"></a>
+
+#### `public inline Permission `[`operator&`](#_role_8hpp_1a27c2bcc0e4b1411321261f35931ce2e8)`(Permission lhs,Permission rhs)` <a id="_role_8hpp_1a27c2bcc0e4b1411321261f35931ce2e8"></a>
 
 # class `DiscordBot::CChannel` <a id="class_discord_bot_1_1_c_channel"></a>
 
@@ -260,8 +321,10 @@ class DiscordBot::CFactory
 --------------------------------|---------------------------------------------
 `public std::string `[`ID`](#class_discord_bot_1_1_c_guild_1a48dce2b12545197d943576f73a61ceca) | 
 `public std::string `[`Name`](#class_discord_bot_1_1_c_guild_1aa31c630664db9fc07facbbb5b8447771) | 
+`public GuildMember `[`Owner`](#class_discord_bot_1_1_c_guild_1abcede666d94631a460e363f0d032e81c) | 
 `public std::map< std::string, GuildMember > `[`Members`](#class_discord_bot_1_1_c_guild_1a875e01cef1b5af3d7ab9df6b7ea276e8) | 
 `public std::map< std::string, Channel > `[`Channels`](#class_discord_bot_1_1_c_guild_1a8952d8f2474f1ebf69b2a0f71eca149d) | 
+`public std::map< std::string, Role > `[`Roles`](#class_discord_bot_1_1_c_guild_1a5a9e312a9e942d0b2498ec3d1a275f54) | 
 `public inline  `[`CGuild`](#class_discord_bot_1_1_c_guild_1a8c4703425a4559ee11645ae33eaee3ce)`()` | 
 `public inline  `[`~CGuild`](#class_discord_bot_1_1_c_guild_1a4e89f0422a8215ecd752abe2b4901abe)`()` | 
 
@@ -271,9 +334,13 @@ class DiscordBot::CFactory
 
 #### `public std::string `[`Name`](#class_discord_bot_1_1_c_guild_1aa31c630664db9fc07facbbb5b8447771) <a id="class_discord_bot_1_1_c_guild_1aa31c630664db9fc07facbbb5b8447771"></a>
 
+#### `public GuildMember `[`Owner`](#class_discord_bot_1_1_c_guild_1abcede666d94631a460e363f0d032e81c) <a id="class_discord_bot_1_1_c_guild_1abcede666d94631a460e363f0d032e81c"></a>
+
 #### `public std::map< std::string, GuildMember > `[`Members`](#class_discord_bot_1_1_c_guild_1a875e01cef1b5af3d7ab9df6b7ea276e8) <a id="class_discord_bot_1_1_c_guild_1a875e01cef1b5af3d7ab9df6b7ea276e8"></a>
 
 #### `public std::map< std::string, Channel > `[`Channels`](#class_discord_bot_1_1_c_guild_1a8952d8f2474f1ebf69b2a0f71eca149d) <a id="class_discord_bot_1_1_c_guild_1a8952d8f2474f1ebf69b2a0f71eca149d"></a>
+
+#### `public std::map< std::string, Role > `[`Roles`](#class_discord_bot_1_1_c_guild_1a5a9e312a9e942d0b2498ec3d1a275f54) <a id="class_discord_bot_1_1_c_guild_1a5a9e312a9e942d0b2498ec3d1a275f54"></a>
 
 #### `public inline  `[`CGuild`](#class_discord_bot_1_1_c_guild_1a8c4703425a4559ee11645ae33eaee3ce)`()` <a id="class_discord_bot_1_1_c_guild_1a8c4703425a4559ee11645ae33eaee3ce"></a>
 
@@ -287,7 +354,7 @@ class DiscordBot::CFactory
 --------------------------------|---------------------------------------------
 `public User `[`UserRef`](#class_discord_bot_1_1_c_guild_member_1a57b426c7d9221fa30639bfd545c30cba) | 
 `public std::string `[`Nick`](#class_discord_bot_1_1_c_guild_member_1a80c3a1a54ed9ab0393922c184aa6909f) | 
-`public std::vector< std::string > `[`Roles`](#class_discord_bot_1_1_c_guild_member_1a37e4cdfec2cc6c6fd7f793d2556c865e) | 
+`public std::vector< Role > `[`Roles`](#class_discord_bot_1_1_c_guild_member_1a7d15bebf08df124460df36a211f1fd0c) | 
 `public std::string `[`JoinedAt`](#class_discord_bot_1_1_c_guild_member_1a9214e8c39fa68b081acfc367e31ed737) | 
 `public std::string `[`PremiumSince`](#class_discord_bot_1_1_c_guild_member_1aa73e0f2b377b65bd1d8c553e0d1b75ee) | 
 `public bool `[`Deaf`](#class_discord_bot_1_1_c_guild_member_1afc621f1e48a18317adf0f5c94aa2a379) | 
@@ -302,7 +369,7 @@ class DiscordBot::CFactory
 
 #### `public std::string `[`Nick`](#class_discord_bot_1_1_c_guild_member_1a80c3a1a54ed9ab0393922c184aa6909f) <a id="class_discord_bot_1_1_c_guild_member_1a80c3a1a54ed9ab0393922c184aa6909f"></a>
 
-#### `public std::vector< std::string > `[`Roles`](#class_discord_bot_1_1_c_guild_member_1a37e4cdfec2cc6c6fd7f793d2556c865e) <a id="class_discord_bot_1_1_c_guild_member_1a37e4cdfec2cc6c6fd7f793d2556c865e"></a>
+#### `public std::vector< Role > `[`Roles`](#class_discord_bot_1_1_c_guild_member_1a7d15bebf08df124460df36a211f1fd0c) <a id="class_discord_bot_1_1_c_guild_member_1a7d15bebf08df124460df36a211f1fd0c"></a>
 
 #### `public std::string `[`JoinedAt`](#class_discord_bot_1_1_c_guild_member_1a9214e8c39fa68b081acfc367e31ed737) <a id="class_discord_bot_1_1_c_guild_member_1a9214e8c39fa68b081acfc367e31ed737"></a>
 
@@ -373,10 +440,10 @@ Could contains dummy Guild Members if this is a dm. Only the UserRef field is fi
 
  Members                        | Descriptions                                
 --------------------------------|---------------------------------------------
-`public std::string `[`ID`](#class_discord_bot_1_1_c_permission_overwrites_1af52b486d85023db90aec1cad79bccfb8) | 
-`public std::string `[`Type`](#class_discord_bot_1_1_c_permission_overwrites_1a5c436755c934c804e9d28fef631a6257) | 
-`public int `[`Allow`](#class_discord_bot_1_1_c_permission_overwrites_1aed72e2480b83d72f857b6dde8f8ebaac) | 
-`public int `[`Deny`](#class_discord_bot_1_1_c_permission_overwrites_1a9f8d59be647ee5bba8045954c8d08ba2) | 
+`public std::string `[`ID`](#class_discord_bot_1_1_c_permission_overwrites_1af52b486d85023db90aec1cad79bccfb8) | User or role id.
+`public std::string `[`Type`](#class_discord_bot_1_1_c_permission_overwrites_1a5c436755c934c804e9d28fef631a6257) | role or user
+`public Permission `[`Allow`](#class_discord_bot_1_1_c_permission_overwrites_1aba356015bcbd86fc544be23fbe7ca08b) | 
+`public Permission `[`Deny`](#class_discord_bot_1_1_c_permission_overwrites_1a741c950e4601013eb505412edc297c1d) | 
 `public inline  `[`CPermissionOverwrites`](#class_discord_bot_1_1_c_permission_overwrites_1ad9d49a0e9b578b14b8297c6b84fa529d)`()` | 
 `public inline  `[`~CPermissionOverwrites`](#class_discord_bot_1_1_c_permission_overwrites_1ac0da1205cbdc36ed7268e68fc5d4f5e4)`()` | 
 
@@ -384,15 +451,58 @@ Could contains dummy Guild Members if this is a dm. Only the UserRef field is fi
 
 #### `public std::string `[`ID`](#class_discord_bot_1_1_c_permission_overwrites_1af52b486d85023db90aec1cad79bccfb8) <a id="class_discord_bot_1_1_c_permission_overwrites_1af52b486d85023db90aec1cad79bccfb8"></a>
 
+User or role id.
+
 #### `public std::string `[`Type`](#class_discord_bot_1_1_c_permission_overwrites_1a5c436755c934c804e9d28fef631a6257) <a id="class_discord_bot_1_1_c_permission_overwrites_1a5c436755c934c804e9d28fef631a6257"></a>
 
-#### `public int `[`Allow`](#class_discord_bot_1_1_c_permission_overwrites_1aed72e2480b83d72f857b6dde8f8ebaac) <a id="class_discord_bot_1_1_c_permission_overwrites_1aed72e2480b83d72f857b6dde8f8ebaac"></a>
+role or user
 
-#### `public int `[`Deny`](#class_discord_bot_1_1_c_permission_overwrites_1a9f8d59be647ee5bba8045954c8d08ba2) <a id="class_discord_bot_1_1_c_permission_overwrites_1a9f8d59be647ee5bba8045954c8d08ba2"></a>
+#### `public Permission `[`Allow`](#class_discord_bot_1_1_c_permission_overwrites_1aba356015bcbd86fc544be23fbe7ca08b) <a id="class_discord_bot_1_1_c_permission_overwrites_1aba356015bcbd86fc544be23fbe7ca08b"></a>
+
+#### `public Permission `[`Deny`](#class_discord_bot_1_1_c_permission_overwrites_1a741c950e4601013eb505412edc297c1d) <a id="class_discord_bot_1_1_c_permission_overwrites_1a741c950e4601013eb505412edc297c1d"></a>
 
 #### `public inline  `[`CPermissionOverwrites`](#class_discord_bot_1_1_c_permission_overwrites_1ad9d49a0e9b578b14b8297c6b84fa529d)`()` <a id="class_discord_bot_1_1_c_permission_overwrites_1ad9d49a0e9b578b14b8297c6b84fa529d"></a>
 
 #### `public inline  `[`~CPermissionOverwrites`](#class_discord_bot_1_1_c_permission_overwrites_1ac0da1205cbdc36ed7268e68fc5d4f5e4)`()` <a id="class_discord_bot_1_1_c_permission_overwrites_1ac0da1205cbdc36ed7268e68fc5d4f5e4"></a>
+
+# class `DiscordBot::CRole` <a id="class_discord_bot_1_1_c_role"></a>
+
+## Summary
+
+ Members                        | Descriptions                                
+--------------------------------|---------------------------------------------
+`public std::string `[`ID`](#class_discord_bot_1_1_c_role_1a52fa7c2995d6f0e78769a6a838fad16d) | 
+`public std::string `[`Name`](#class_discord_bot_1_1_c_role_1a8f2e47fbc57b222e96a46c39c611c1a9) | 
+`public uint32_t `[`Color`](#class_discord_bot_1_1_c_role_1ade293282f4f7e77b7f150fbbde010fdb) | 
+`public bool `[`Hoist`](#class_discord_bot_1_1_c_role_1a242dc8057b45c700150c0b3d4ea17605) | 
+`public int `[`Position`](#class_discord_bot_1_1_c_role_1a3c28054c6c3d344aa36f713e3988ffd6) | 
+`public Permission `[`Permissions`](#class_discord_bot_1_1_c_role_1addc33fd9ff9371c2234d995926c981fa) | 
+`public bool `[`Managed`](#class_discord_bot_1_1_c_role_1a124fcceb88f0fc024d32d7857fac5bbe) | 
+`public bool `[`Mentionable`](#class_discord_bot_1_1_c_role_1a06d905fc1c85e548d84c1346f4450f06) | 
+`public inline  `[`CRole`](#class_discord_bot_1_1_c_role_1ad3a241f605b99182f769f1e0d13f32be)`()` | 
+`public inline  `[`~CRole`](#class_discord_bot_1_1_c_role_1a7e99e053200002f3e0dc11e8955c6c4c)`()` | 
+
+## Members
+
+#### `public std::string `[`ID`](#class_discord_bot_1_1_c_role_1a52fa7c2995d6f0e78769a6a838fad16d) <a id="class_discord_bot_1_1_c_role_1a52fa7c2995d6f0e78769a6a838fad16d"></a>
+
+#### `public std::string `[`Name`](#class_discord_bot_1_1_c_role_1a8f2e47fbc57b222e96a46c39c611c1a9) <a id="class_discord_bot_1_1_c_role_1a8f2e47fbc57b222e96a46c39c611c1a9"></a>
+
+#### `public uint32_t `[`Color`](#class_discord_bot_1_1_c_role_1ade293282f4f7e77b7f150fbbde010fdb) <a id="class_discord_bot_1_1_c_role_1ade293282f4f7e77b7f150fbbde010fdb"></a>
+
+#### `public bool `[`Hoist`](#class_discord_bot_1_1_c_role_1a242dc8057b45c700150c0b3d4ea17605) <a id="class_discord_bot_1_1_c_role_1a242dc8057b45c700150c0b3d4ea17605"></a>
+
+#### `public int `[`Position`](#class_discord_bot_1_1_c_role_1a3c28054c6c3d344aa36f713e3988ffd6) <a id="class_discord_bot_1_1_c_role_1a3c28054c6c3d344aa36f713e3988ffd6"></a>
+
+#### `public Permission `[`Permissions`](#class_discord_bot_1_1_c_role_1addc33fd9ff9371c2234d995926c981fa) <a id="class_discord_bot_1_1_c_role_1addc33fd9ff9371c2234d995926c981fa"></a>
+
+#### `public bool `[`Managed`](#class_discord_bot_1_1_c_role_1a124fcceb88f0fc024d32d7857fac5bbe) <a id="class_discord_bot_1_1_c_role_1a124fcceb88f0fc024d32d7857fac5bbe"></a>
+
+#### `public bool `[`Mentionable`](#class_discord_bot_1_1_c_role_1a06d905fc1c85e548d84c1346f4450f06) <a id="class_discord_bot_1_1_c_role_1a06d905fc1c85e548d84c1346f4450f06"></a>
+
+#### `public inline  `[`CRole`](#class_discord_bot_1_1_c_role_1ad3a241f605b99182f769f1e0d13f32be)`()` <a id="class_discord_bot_1_1_c_role_1ad3a241f605b99182f769f1e0d13f32be"></a>
+
+#### `public inline  `[`~CRole`](#class_discord_bot_1_1_c_role_1a7e99e053200002f3e0dc11e8955c6c4c)`()` <a id="class_discord_bot_1_1_c_role_1a7e99e053200002f3e0dc11e8955c6c4c"></a>
 
 # class `DiscordBot::CSongInfo` <a id="class_discord_bot_1_1_c_song_info"></a>
 
@@ -584,6 +694,49 @@ Registers a new command handler function.
 
 #### `typedef `[`OnExecuteCommand`](#class_discord_bot_1_1_i_command_1a18473ed2cf60dcd77cf85375d7fe8ce1) <a id="class_discord_bot_1_1_i_command_1a18473ed2cf60dcd77cf85375d7fe8ce1"></a>
 
+# class `DiscordBot::ICommandsConfig` <a id="class_discord_bot_1_1_i_commands_config"></a>
+
+## Summary
+
+ Members                        | Descriptions                                
+--------------------------------|---------------------------------------------
+`public inline  `[`ICommandsConfig`](#class_discord_bot_1_1_i_commands_config_1a01435626b2e5a3cf719883e68ad0d52a)`()` | 
+`public void `[`AddRoles`](#class_discord_bot_1_1_i_commands_config_1a79bb8f6b899d2b5b5ed68f60c2140ad3)`(const std::string & Guild,const std::string & Command,const std::vector< std::string > & Roles)` | Adds roles to a given command for a given server.
+`public std::vector< std::string > `[`GetRoles`](#class_discord_bot_1_1_i_commands_config_1a26d901aeb0cd2085d83aad5b26a71b23)`(const std::string & Guild,const std::string & Command)` | #### Returns
+`public void `[`DeleteCommand`](#class_discord_bot_1_1_i_commands_config_1a68eaaee98f255a3dd8227e11a849a0d0)`(const std::string & Guild,const std::string & Command)` | Deletes the config for a given command on a given server.
+`public void `[`RemoveRoles`](#class_discord_bot_1_1_i_commands_config_1a51861e9a49b8da171143dd84a2728b7d)`(const std::string & Guild,const std::string & Command,const std::vector< std::string > & Roles)` | Removes given roles of a command.
+`public inline virtual  `[`~ICommandsConfig`](#class_discord_bot_1_1_i_commands_config_1a4a74d3e3a5c78d88041ffb7e626460fc)`()` | 
+
+## Members
+
+#### `public inline  `[`ICommandsConfig`](#class_discord_bot_1_1_i_commands_config_1a01435626b2e5a3cf719883e68ad0d52a)`()` <a id="class_discord_bot_1_1_i_commands_config_1a01435626b2e5a3cf719883e68ad0d52a"></a>
+
+#### `public void `[`AddRoles`](#class_discord_bot_1_1_i_commands_config_1a79bb8f6b899d2b5b5ed68f60c2140ad3)`(const std::string & Guild,const std::string & Command,const std::vector< std::string > & Roles)` <a id="class_discord_bot_1_1_i_commands_config_1a79bb8f6b899d2b5b5ed68f60c2140ad3"></a>
+
+Adds roles to a given command for a given server.
+
+#### Parameters
+* `Guild` Server to save the config for. 
+
+* `Command` Command name. e.g. 'h' 
+
+* `Roles` List of roles to apply to the command. Only users with these roles can access the command.
+
+#### `public std::vector< std::string > `[`GetRoles`](#class_discord_bot_1_1_i_commands_config_1a26d901aeb0cd2085d83aad5b26a71b23)`(const std::string & Guild,const std::string & Command)` <a id="class_discord_bot_1_1_i_commands_config_1a26d901aeb0cd2085d83aad5b26a71b23"></a>
+
+#### Returns
+Returns a list of a command for a given guild.
+
+#### `public void `[`DeleteCommand`](#class_discord_bot_1_1_i_commands_config_1a68eaaee98f255a3dd8227e11a849a0d0)`(const std::string & Guild,const std::string & Command)` <a id="class_discord_bot_1_1_i_commands_config_1a68eaaee98f255a3dd8227e11a849a0d0"></a>
+
+Deletes the config for a given command on a given server.
+
+#### `public void `[`RemoveRoles`](#class_discord_bot_1_1_i_commands_config_1a51861e9a49b8da171143dd84a2728b7d)`(const std::string & Guild,const std::string & Command,const std::vector< std::string > & Roles)` <a id="class_discord_bot_1_1_i_commands_config_1a51861e9a49b8da171143dd84a2728b7d"></a>
+
+Removes given roles of a command.
+
+#### `public inline virtual  `[`~ICommandsConfig`](#class_discord_bot_1_1_i_commands_config_1a4a74d3e3a5c78d88041ffb7e626460fc)`()` <a id="class_discord_bot_1_1_i_commands_config_1a4a74d3e3a5c78d88041ffb7e626460fc"></a>
+
 # class `DiscordBot::IController` <a id="class_discord_bot_1_1_i_controller"></a>
 
 Controller interface which receives events from the client.
@@ -594,23 +747,32 @@ All callbacks can called from different threads.
 
  Members                        | Descriptions                                
 --------------------------------|---------------------------------------------
-`public  `[`IController`](#class_discord_bot_1_1_i_controller_1adee63126feec42deb989d2210f014359)`() = default` | 
+`public  `[`IController`](#class_discord_bot_1_1_i_controller_1a2638ae1c94de5c42e51e0543a8855a12)`(`[`IDiscordClient`](#class_discord_bot_1_1_i_discord_client)` * client)` | 
 `public inline virtual void `[`OnReady`](#class_discord_bot_1_1_i_controller_1a3bd7ab597aa0d5df8d178b30664a30a3)`()` | Called if the handshake with discord is finished.
 `public inline virtual void `[`OnVoiceStateUpdate`](#class_discord_bot_1_1_i_controller_1ae66eb3a255a5c34d0f4399fa02038332)`(Guild guild,GuildMember Member)` | Called if the voice state of a guild member updates. Eg. move, connect, disconnect.
+`public inline virtual void `[`OnMemberAdd`](#class_discord_bot_1_1_i_controller_1ab870981365c87f89d7206c205adef34e)`(Guild guild,GuildMember Member)` | Called if a guild member joins.
+`public inline virtual void `[`OnMemberUpdate`](#class_discord_bot_1_1_i_controller_1a7041d80ea33596de1d2dfc05bd9adac9)`(Guild guild,GuildMember Member)` | Called if a guild member updates. E.g. Nick, premium support, roles.
+`public inline virtual void `[`OnMemberRemove`](#class_discord_bot_1_1_i_controller_1a7a5cf836e3fd2f2c1cd4d0e206e12a9b)`(Guild guild,GuildMember Member)` | Called if a guild member leaves a guild. E.g. Ban, kick, leave.
 `public void `[`OnMessage`](#class_discord_bot_1_1_i_controller_1a3c2ec985bfcf6944485e7944f321ab79)`(Message msg)` | Called if a new message was sended. Process the message and call associated commands.
 `public inline virtual void `[`OnEndSpeaking`](#class_discord_bot_1_1_i_controller_1ab1898d266f6355a43d9aa6026ca0ec18)`(Guild guild)` | Called if a audio source finished playing.
 `public inline virtual void `[`OnResume`](#class_discord_bot_1_1_i_controller_1adceb55f3e9f22da4a5e9446652e5ade8)`()` | Called if the client resumes the session with discord.
 `public inline virtual void `[`OnDisconnect`](#class_discord_bot_1_1_i_controller_1a9fc8cbcc94f3a5b2e7c8073b2df71eb1)`()` | Called if the bot lose the connection to discord or when the bot quits.
 `public inline virtual void `[`OnQuit`](#class_discord_bot_1_1_i_controller_1a1fcb192e22635e661f2a0b43ccef57cc)`()` | Called if.
+`public inline std::string `[`GetPrefix`](#class_discord_bot_1_1_i_controller_1a92ba0515eb09f7b414861edddbc87298)`()` | #### Returns
+`public inline CommandsConfig `[`GetCmdConfig`](#class_discord_bot_1_1_i_controller_1aad54dd7cc25e3ee9a92b0fafee55a076)`()` | #### Returns
+`public inline bool `[`CommandExists`](#class_discord_bot_1_1_i_controller_1afd8fd9073c63d193969a737387e9cf12)`(const std::string & Cmd)` | 
+`public inline AccessMode `[`GetAccessMode`](#class_discord_bot_1_1_i_controller_1a03e3d3cd7ab941ebf880bc1c2fb5bc22)`(const std::string & Cmd)` | 
+`public std::vector< `[`SCommandDescription`](#struct_discord_bot_1_1_s_command_description)` > `[`GetCommands`](#class_discord_bot_1_1_i_controller_1aef6d9735bd82ba3c012a225195663ef9)`(Guild guild,GuildMember member)` | #### Returns
 `public virtual  `[`~IController`](#class_discord_bot_1_1_i_controller_1a38826f2f536f6d9f9612d3b923ad6cfc)`() = default` | 
 `protected `[`IDiscordClient`](#class_discord_bot_1_1_i_discord_client)` * `[`Client`](#class_discord_bot_1_1_i_controller_1aa9ba92b3d7e99b9c233bd5f1e7cb190f) | 
 `protected std::string `[`Prefix`](#class_discord_bot_1_1_i_controller_1a54494f20ea740359fe5cb12a72096d5b) | Command prefix.
+`protected CommandsConfig `[`CmdsConfig`](#class_discord_bot_1_1_i_controller_1adce3077b1680dc46caa24cbfc3811819) | Member to save and load the config for the different commands.
 `protected template<>`  <br/>`inline void `[`RegisterCommand`](#class_discord_bot_1_1_i_controller_1a7997587f2ee921c49c0325dea2ce7433)`(`[`SCommandDescription`](#struct_discord_bot_1_1_s_command_description)` Desc,Args ... args)` | 
 `protected inline virtual void `[`OnMessage`](#class_discord_bot_1_1_i_controller_1a8ced2c48863dc1be897b389a80e9bd67)`(Message msg,bool & Handled)` | Called if a new message was sended.
 
 ## Members
 
-#### `public  `[`IController`](#class_discord_bot_1_1_i_controller_1adee63126feec42deb989d2210f014359)`() = default` <a id="class_discord_bot_1_1_i_controller_1adee63126feec42deb989d2210f014359"></a>
+#### `public  `[`IController`](#class_discord_bot_1_1_i_controller_1a2638ae1c94de5c42e51e0543a8855a12)`(`[`IDiscordClient`](#class_discord_bot_1_1_i_discord_client)` * client)` <a id="class_discord_bot_1_1_i_controller_1a2638ae1c94de5c42e51e0543a8855a12"></a>
 
 #### `public inline virtual void `[`OnReady`](#class_discord_bot_1_1_i_controller_1a3bd7ab597aa0d5df8d178b30664a30a3)`()` <a id="class_discord_bot_1_1_i_controller_1a3bd7ab597aa0d5df8d178b30664a30a3"></a>
 
@@ -621,9 +783,52 @@ Called if the handshake with discord is finished.
 Called if the voice state of a guild member updates. Eg. move, connect, disconnect.
 
 #### Parameters
-* `guild` Guild wich contains the member 
+* `guild` Guild which contains the member 
 
 * `Member` Member which voice states has been updated.
+
+The GUILD_VOICE_STATES intent needs to be set to receive this event. This intent is set by default. 
+
+**See also**: Intent
+
+#### `public inline virtual void `[`OnMemberAdd`](#class_discord_bot_1_1_i_controller_1ab870981365c87f89d7206c205adef34e)`(Guild guild,GuildMember Member)` <a id="class_discord_bot_1_1_i_controller_1ab870981365c87f89d7206c205adef34e"></a>
+
+Called if a guild member joins.
+
+#### Parameters
+* `guild` Guild which contains the member 
+
+* `Member` Member which has been join.
+
+The GUILD_MEMBERS intent needs to be set to receive this event. Also you must activate "Server Members Intent" under the bot section of your Discord Application (Website).This intent is set by default. 
+
+**See also**: Intent
+
+#### `public inline virtual void `[`OnMemberUpdate`](#class_discord_bot_1_1_i_controller_1a7041d80ea33596de1d2dfc05bd9adac9)`(Guild guild,GuildMember Member)` <a id="class_discord_bot_1_1_i_controller_1a7041d80ea33596de1d2dfc05bd9adac9"></a>
+
+Called if a guild member updates. E.g. Nick, premium support, roles.
+
+#### Parameters
+* `guild` Guild which contains the member 
+
+* `Member` Member which has been updated.
+
+The GUILD_MEMBERS intent needs to be set to receive this event. Also you must activate "Server Members Intent" under the bot section of your Discord Application (Website).This intent is set by default. 
+
+**See also**: Intent
+
+#### `public inline virtual void `[`OnMemberRemove`](#class_discord_bot_1_1_i_controller_1a7a5cf836e3fd2f2c1cd4d0e206e12a9b)`(Guild guild,GuildMember Member)` <a id="class_discord_bot_1_1_i_controller_1a7a5cf836e3fd2f2c1cd4d0e206e12a9b"></a>
+
+Called if a guild member leaves a guild. E.g. Ban, kick, leave.
+
+#### Parameters
+* `guild` Guild which had contains the member 
+
+* `Member` Member which leaves
+
+The GUILD_MEMBERS intent needs to be set to receive this event. Also you must activate "Server Members Intent" under the bot section of your Discord Application (Website).This intent is set by default. 
+
+**See also**: Intent
 
 #### `public void `[`OnMessage`](#class_discord_bot_1_1_i_controller_1a3c2ec985bfcf6944485e7944f321ab79)`(Message msg)` <a id="class_discord_bot_1_1_i_controller_1a3c2ec985bfcf6944485e7944f321ab79"></a>
 
@@ -632,9 +837,13 @@ Called if a new message was sended. Process the message and call associated comm
 Integrated help command "Prefix h" or "Prefix help".
 
 #### Parameters
-* `msg` Message object. See 
+* `msg` Message object. 
 
-**See also**: ::CMessage for more informations.
+**See also**: [CMessage](#class_discord_bot_1_1_c_message) for more informations.
+
+The GUILD_MESSAGES intent needs to be set to receive this event. This intent is set by default. 
+
+**See also**: Intent
 
 #### `public inline virtual void `[`OnEndSpeaking`](#class_discord_bot_1_1_i_controller_1ab1898d266f6355a43d9aa6026ca0ec18)`(Guild guild)` <a id="class_discord_bot_1_1_i_controller_1ab1898d266f6355a43d9aa6026ca0ec18"></a>
 
@@ -659,6 +868,25 @@ Called if.
 
 In some situations the Quit() method is called internally from the client. This occurs if there is a huge error.
 
+#### `public inline std::string `[`GetPrefix`](#class_discord_bot_1_1_i_controller_1a92ba0515eb09f7b414861edddbc87298)`()` <a id="class_discord_bot_1_1_i_controller_1a92ba0515eb09f7b414861edddbc87298"></a>
+
+#### Returns
+Gets the command prefix.
+
+#### `public inline CommandsConfig `[`GetCmdConfig`](#class_discord_bot_1_1_i_controller_1aad54dd7cc25e3ee9a92b0fafee55a076)`()` <a id="class_discord_bot_1_1_i_controller_1aad54dd7cc25e3ee9a92b0fafee55a076"></a>
+
+#### Returns
+Gets the commands config.
+
+#### `public inline bool `[`CommandExists`](#class_discord_bot_1_1_i_controller_1afd8fd9073c63d193969a737387e9cf12)`(const std::string & Cmd)` <a id="class_discord_bot_1_1_i_controller_1afd8fd9073c63d193969a737387e9cf12"></a>
+
+#### `public inline AccessMode `[`GetAccessMode`](#class_discord_bot_1_1_i_controller_1a03e3d3cd7ab941ebf880bc1c2fb5bc22)`(const std::string & Cmd)` <a id="class_discord_bot_1_1_i_controller_1a03e3d3cd7ab941ebf880bc1c2fb5bc22"></a>
+
+#### `public std::vector< `[`SCommandDescription`](#struct_discord_bot_1_1_s_command_description)` > `[`GetCommands`](#class_discord_bot_1_1_i_controller_1aef6d9735bd82ba3c012a225195663ef9)`(Guild guild,GuildMember member)` <a id="class_discord_bot_1_1_i_controller_1aef6d9735bd82ba3c012a225195663ef9"></a>
+
+#### Returns
+Gets all commands for a member. Only commands which the member can execute will be return.
+
 #### `public virtual  `[`~IController`](#class_discord_bot_1_1_i_controller_1a38826f2f536f6d9f9612d3b923ad6cfc)`() = default` <a id="class_discord_bot_1_1_i_controller_1a38826f2f536f6d9f9612d3b923ad6cfc"></a>
 
 #### `protected `[`IDiscordClient`](#class_discord_bot_1_1_i_discord_client)` * `[`Client`](#class_discord_bot_1_1_i_controller_1aa9ba92b3d7e99b9c233bd5f1e7cb190f) <a id="class_discord_bot_1_1_i_controller_1aa9ba92b3d7e99b9c233bd5f1e7cb190f"></a>
@@ -667,6 +895,12 @@ In some situations the Quit() method is called internally from the client. This 
 
 Command prefix.
 
+#### `protected CommandsConfig `[`CmdsConfig`](#class_discord_bot_1_1_i_controller_1adce3077b1680dc46caa24cbfc3811819) <a id="class_discord_bot_1_1_i_controller_1adce3077b1680dc46caa24cbfc3811819"></a>
+
+Member to save and load the config for the different commands.
+
+**See also**: [ICommandsConfig](#class_discord_bot_1_1_i_commands_config) for more informations
+
 #### `protected template<>`  <br/>`inline void `[`RegisterCommand`](#class_discord_bot_1_1_i_controller_1a7997587f2ee921c49c0325dea2ce7433)`(`[`SCommandDescription`](#struct_discord_bot_1_1_s_command_description)` Desc,Args ... args)` <a id="class_discord_bot_1_1_i_controller_1a7997587f2ee921c49c0325dea2ce7433"></a>
 
 #### `protected inline virtual void `[`OnMessage`](#class_discord_bot_1_1_i_controller_1a8ced2c48863dc1be897b389a80e9bd67)`(Message msg,bool & Handled)` <a id="class_discord_bot_1_1_i_controller_1a8ced2c48863dc1be897b389a80e9bd67"></a>
@@ -674,9 +908,9 @@ Command prefix.
 Called if a new message was sended.
 
 #### Parameters
-* `msg` Message object. See 
+* `msg` Message object. 
 
-**See also**: ::CMessage for more informations. 
+**See also**: [CMessage](#class_discord_bot_1_1_c_message) for more informations. 
 
 #### Parameters
 * `Handled` Set to true if no command which is associated with the message should called.
@@ -688,13 +922,13 @@ Called if a new message was sended.
  Members                        | Descriptions                                
 --------------------------------|---------------------------------------------
 `public inline  `[`IDiscordClient`](#class_discord_bot_1_1_i_discord_client_1af4dcaa48b418a83ff2a50c61750b676a)`()` | 
-`public template<>`  <br/>`inline void `[`RegisterController`](#class_discord_bot_1_1_i_discord_client_1a040cc1da9bae74fcd74cab86edcd2fc2)`(Args &&... args)` | Registers a controller for this client. This controller receives all events of the client. See.
+`public template<>`  <br/>`inline void `[`RegisterController`](#class_discord_bot_1_1_i_discord_client_1a040cc1da9bae74fcd74cab86edcd2fc2)`(Args &&... args)` | Registers a controller for this client. This controller receives all events of the client.
 `public template<>`  <br/>`inline void `[`RegisterMusicQueue`](#class_discord_bot_1_1_i_discord_client_1abd3b3e9d68d83e2d4fa7033e877b4626)`(Args &&... args)` | Registers a music queue template for this client. This queue type will created for each connected voice server and handles the audio.
 `public inline Controller `[`GetCurrentController`](#class_discord_bot_1_1_i_discord_client_1aed9c1f3ebbf00027c652bbbd5f1f2d5a)`()` | #### Returns
 `public void `[`AddToQueue`](#class_discord_bot_1_1_i_discord_client_1a9a9277a4ce79e8e8b618a3d30f8aa1ef)`(Guild guild,SongInfo Info)` | Adds a song to the music queue.
 `public bool `[`StartSpeaking`](#class_discord_bot_1_1_i_discord_client_1a82c7f5b7a509e4fa039fa3629e92ee74)`(Channel channel)` | Connects to the given channel and uses the queue to speak.
 `public bool `[`StartSpeaking`](#class_discord_bot_1_1_i_discord_client_1a6e06f669fdb311c7f749867e1e141f8c)`(Channel channel,AudioSource source)` | Connects to the given channel and uses the source to speak.
-`public void `[`PauseSpeaking`](#class_discord_bot_1_1_i_discord_client_1a0534158e6645b013430306740d33f820)`(Guild guild)` | Pauses the audio source. Call.
+`public void `[`PauseSpeaking`](#class_discord_bot_1_1_i_discord_client_1a0534158e6645b013430306740d33f820)`(Guild guild)` | Pauses the audio source.
 `public void `[`ResumeSpeaking`](#class_discord_bot_1_1_i_discord_client_1ae7a5041c334af8a002a7cf74c0cd9d30)`(Guild guild)` | Resumes the audio source.
 `public void `[`StopSpeaking`](#class_discord_bot_1_1_i_discord_client_1ad116e7f0ea9d26dbbddc5d8734a5aa56)`(Guild guild)` | Stops the audio source.
 `public void `[`RemoveSong`](#class_discord_bot_1_1_i_discord_client_1aa6baeb4247fc587157fc63d818d5d154)`(Channel channel,size_t Index)` | Removes a song from the queue by its index.
@@ -705,7 +939,7 @@ Called if a new message was sended.
 `public AudioSource `[`GetAudioSource`](#class_discord_bot_1_1_i_discord_client_1af8b9bc5e74a41864df1f0097b156fd56)`(Guild guild)` | #### Returns
 `public MusicQueue `[`GetMusicQueue`](#class_discord_bot_1_1_i_discord_client_1ae793b7f726404d4847fb1e2175afea29)`(Guild guild)` | #### Returns
 `public bool `[`IsPlaying`](#class_discord_bot_1_1_i_discord_client_1a959ba88e7bd473b5215aaaa8fa5f3810)`(Guild guild)` | #### Returns
-`public void `[`Run`](#class_discord_bot_1_1_i_discord_client_1a691afe8d9b78ddc0fd0ab6dab7fa84b3)`()` | Runs the bot. The call returns if you calls.
+`public void `[`Run`](#class_discord_bot_1_1_i_discord_client_1a691afe8d9b78ddc0fd0ab6dab7fa84b3)`()` | Runs the bot. The call returns if you calls [Quit()](#class_discord_bot_1_1_i_discord_client_1a77b237606fccc1afeddb1556bad6d955).
 `public void `[`Quit`](#class_discord_bot_1_1_i_discord_client_1a77b237606fccc1afeddb1556bad6d955)`()` | Quits the bot. And disconnects all voice states.
 `public User `[`GetBotUser`](#class_discord_bot_1_1_i_discord_client_1a67ffca8f161f8959646a678aa3e228eb)`()` | #### Returns
 `public inline virtual  `[`~IDiscordClient`](#class_discord_bot_1_1_i_discord_client_1a8e0aaafccdbb6aa04007912a6139967e)`()` | 
@@ -718,11 +952,13 @@ Called if a new message was sended.
 
 #### `public template<>`  <br/>`inline void `[`RegisterController`](#class_discord_bot_1_1_i_discord_client_1a040cc1da9bae74fcd74cab86edcd2fc2)`(Args &&... args)` <a id="class_discord_bot_1_1_i_discord_client_1a040cc1da9bae74fcd74cab86edcd2fc2"></a>
 
-Registers a controller for this client. This controller receives all events of the client. See.
+Registers a controller for this client. This controller receives all events of the client.
 
 **See also**: [IController](#class_discord_bot_1_1_i_controller) for more informations.
 
 #### Parameters
+* `T` Derived class of [IController](#class_discord_bot_1_1_i_controller)
+
 * `...Args` Arguments which are passed to the constructer of the controller.
 
 #### `public template<>`  <br/>`inline void `[`RegisterMusicQueue`](#class_discord_bot_1_1_i_discord_client_1abd3b3e9d68d83e2d4fa7033e877b4626)`(Args &&... args)` <a id="class_discord_bot_1_1_i_discord_client_1abd3b3e9d68d83e2d4fa7033e877b4626"></a>
@@ -730,6 +966,8 @@ Registers a controller for this client. This controller receives all events of t
 Registers a music queue template for this client. This queue type will created for each connected voice server and handles the audio.
 
 #### Parameters
+* `T` Derived class of [IMusicQueue](#class_discord_bot_1_1_i_music_queue)
+
 * `...Args` Arguments which are passed to the constructer of the music queue.
 
 #### `public inline Controller `[`GetCurrentController`](#class_discord_bot_1_1_i_discord_client_1aed9c1f3ebbf00027c652bbbd5f1f2d5a)`()` <a id="class_discord_bot_1_1_i_discord_client_1aed9c1f3ebbf00027c652bbbd5f1f2d5a"></a>
@@ -770,7 +1008,7 @@ Returns true if the connection succeeded.
 
 #### `public void `[`PauseSpeaking`](#class_discord_bot_1_1_i_discord_client_1a0534158e6645b013430306740d33f820)`(Guild guild)` <a id="class_discord_bot_1_1_i_discord_client_1a0534158e6645b013430306740d33f820"></a>
 
-Pauses the audio source. Call.
+Pauses the audio source.
 
 **See also**: [ResumeSpeaking](#class_discord_bot_1_1_i_discord_client_1ae7a5041c334af8a002a7cf74c0cd9d30) to continue streaming.
 
@@ -841,9 +1079,9 @@ Returns true if a audio source is playing in the given guild.
 
 #### `public void `[`Run`](#class_discord_bot_1_1_i_discord_client_1a691afe8d9b78ddc0fd0ab6dab7fa84b3)`()` <a id="class_discord_bot_1_1_i_discord_client_1a691afe8d9b78ddc0fd0ab6dab7fa84b3"></a>
 
-Runs the bot. The call returns if you calls.
+Runs the bot. The call returns if you calls [Quit()](#class_discord_bot_1_1_i_discord_client_1a77b237606fccc1afeddb1556bad6d955).
 
-**See also**: [Quit()](#class_discord_bot_1_1_i_discord_client_1a77b237606fccc1afeddb1556bad6d955).
+**See also**: [Quit()](#class_discord_bot_1_1_i_discord_client_1a77b237606fccc1afeddb1556bad6d955)
 
 #### `public void `[`Quit`](#class_discord_bot_1_1_i_discord_client_1a77b237606fccc1afeddb1556bad6d955)`()` <a id="class_discord_bot_1_1_i_discord_client_1a77b237606fccc1afeddb1556bad6d955"></a>
 
@@ -1028,6 +1266,7 @@ Describes the command.
 `public std::string `[`Description`](#struct_discord_bot_1_1_s_command_description_1aeb5298fbc929f846b3a6c66ef7488c73) | Command description. Shows in the help dialog.
 `public int `[`ParamCount`](#struct_discord_bot_1_1_s_command_description_1a89f94766cc7539f84ef3ee83706a701a) | Expected parameter count.
 `public std::string `[`ParamDelimiter`](#struct_discord_bot_1_1_s_command_description_1ac19910ef0004f879b5419a730ecc9bc7) | Delimiter for multiple parameters.
+`public AccessMode `[`Mode`](#struct_discord_bot_1_1_s_command_description_1adcf9fc9d8dfd208dd64972492ac427b7) | Access mode for this command. This is the default mode for a new server. The owner can access all commands.
 
 ## Members
 
@@ -1046,6 +1285,12 @@ Expected parameter count.
 #### `public std::string `[`ParamDelimiter`](#struct_discord_bot_1_1_s_command_description_1ac19910ef0004f879b5419a730ecc9bc7) <a id="struct_discord_bot_1_1_s_command_description_1ac19910ef0004f879b5419a730ecc9bc7"></a>
 
 Delimiter for multiple parameters.
+
+#### `public AccessMode `[`Mode`](#struct_discord_bot_1_1_s_command_description_1adcf9fc9d8dfd208dd64972492ac427b7) <a id="struct_discord_bot_1_1_s_command_description_1adcf9fc9d8dfd208dd64972492ac427b7"></a>
+
+Access mode for this command. This is the default mode for a new server. The owner can access all commands.
+
+**See also**: AccessMode
 
 # struct `DiscordBot::CFactory::gen` <a id="struct_discord_bot_1_1_c_factory_1_1gen"></a>
 
