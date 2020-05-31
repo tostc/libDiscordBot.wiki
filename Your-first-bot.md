@@ -37,7 +37,7 @@ using namespace DiscordBot;
 class CBotController : public IController
 {
     public:
-        CBotController() {}
+        CBotController(IDiscordClient *client) : IController(client) {}
         virtual ~CBotController() {}
 };
 
@@ -45,6 +45,8 @@ class CBotController : public IController
 ```
 
 Maybe you think: "Hey that was easy and so unnecessary. Why the heck I need this empty class?". These question is justified, maybe I like that the user need to implement unnecessary interfaces. But how I mentioned earlier all events from Discord are routed to this controller. You can go inside the `IController.hpp` of the library to see what events you can received. Next we create the main for our bot.
+
+**Note:** Since version 2.0.0-alpha it's necessary to call the base constructor with the `IDiscordClient` object.
 
 `main.cpp`
 ```C++
@@ -66,7 +68,7 @@ int main(int argc, char const *argv[])
 
 That's not much code but a huge amount to explain. First we include the client interface for Discord and our controller class we have written earlier. Inside the `main` we first create a client with our token we have create in the `Prerequisites` step. (You can also add intents for the bot as second parameter.) Next we register our controller. 
 
-`Note: Every client can only have one controller.`
+**Note:** Every client can only have one controller.
 
 Now we can run our bot. Inside the terminal you should see following message(The URL and Date/Time can be different):
 
@@ -123,15 +125,15 @@ using namespace DiscordBot;
 class CBotController : public IController
 {
     public:
-        CBotController()
+        CBotController(IDiscordClient *client) : IController(client) {}
         {
-                Prefix = "!";   //Prefix for the command. THIS IS NECESSARY.
+                Prefix = "!";   //Prefix for the command.
         }
 
         void OnReady() override
         {
-                //Registers a new command, with description for the builtin help command. THE REGISTRATION MUST INSIDE THE OnReady EVENT.
-                RegisterCommand<CHelloCommand>({"hello", "Writes \"Hello World!\" into the channel", 0, ""}, Client);
+                //Registers a new command, with description for the builtin help command.
+                RegisterCommand<CHelloCommand>({"hello", "Writes \"Hello World!\" into the channel", 0, "", AccessMode::EVERYBODY}, Client);
         }
 
         virtual ~CBotController() {}
@@ -140,7 +142,9 @@ class CBotController : public IController
 #endif
 ```
 
-Inside the constructor we set the command prefix. This prefix introduces a command which the bot should handle. Maybe you have seen it before by other bots where you type commands like `!help`. We see after the constructor a new method. This is a event of the library which is called after the bot is connect to discord. Inside this event we register our `CHelloCommand` class/controller and bind it to the `hello` command. You see the first parameter is an initializer list which takes 4 parameters. The first one is the command itself. The second is the description for the command, which will be print by the builtin `help` command(`h` or `help` as command). As third parameter we have the amount of command parameter(e.g. `!say Hallo Welt`). For the hello command we don't have any parameter.(-1 is null or more.) At last parameter we have the delimiter for the command parameters. As i mentioned earlier the parameter for the constructor of the `CHelloCommand` are injected over a kind of dependency injection. These parameter you can see at the last parameter of the `RegisterCommand` call. We inject the current client to the call.(This client is a attribute of `IController` interface and is set before after OnReady is called.). If you now start your bot and type `!hello` into the chat, the bot should answer `Hello World!`.
+Inside the constructor we set the command prefix. This prefix introduces a command which the bot should handle. Maybe you have seen it before by other bots where you type commands like `!help`. We see after the constructor a new method. This is a event of the library which is called after the bot is connect to discord. Inside this event we register our `CHelloCommand` class/controller and bind it to the `hello` command. You see the first parameter is an initializer list which takes 4 parameters. The first one is the command itself. The second is the description for the command, which will be print by the builtin `help` command(`h` or `help` as command). As third parameter we have the amount of command parameter(e.g. `!say Hallo Welt`). For the hello command we don't have any parameter.(-1 is null or more.) Following parameter is the delimiter for the command parameters. The last one is the default access mode for the command. This allows you to predefine the access of the command by users. The access mode can changed by the owner of the server. As i mentioned earlier the parameter for the constructor of the `CHelloCommand` are injected over a kind of dependency injection. These parameter you can see at the last parameter of the `RegisterCommand` call. We inject the current client to the call.(This client is a attribute of `IController` interface and is set before after OnReady is called.). If you now start your bot and type `!hello` into the chat, the bot should answer `Hello World!`.
+
+**Note: ** Since version 2.0.0-alpha it's not necessary anymore to set the prefix. The default one is `!`. Also since this version the rights management system is integrated, which means your commands needs a default access mode.
 
 # Congratulations
 
