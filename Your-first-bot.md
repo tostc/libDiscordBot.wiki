@@ -16,7 +16,8 @@ Before you can to begin to write your own bot you need to register the bot by Di
 4. Now you see this page. Where you can add an app image(This is not the profile picture of the bot) and a description for the bot. You also see the client ID of the bot. In the left side bar you find the entry "Bot".
 [[images/overview.png|overview]]
 5. Next click the "Add Bot" button to create the bot.
-6. You can now copy the token of the bot. This token is needed for the library to initialize. `**ATTENTION: DON'T SHARE THIS TOKEN WITH ANYBODY!!!**`
+6. Scroll down an activate the `Server Members Intent` option. This is necessary to use the rights managements system of the library.
+7. You can now copy the token of the bot. This token is needed for the library to initialize. `**ATTENTION: DON'T SHARE THIS TOKEN WITH ANYBODY!!!**`
 [[images/token.png|token]]
 
 After you have received your token we can begin to create our own bot. You can follow this guide to understand what each call of the library do or you can checkout this repo and copy the `project_template` folder to create your first bot.
